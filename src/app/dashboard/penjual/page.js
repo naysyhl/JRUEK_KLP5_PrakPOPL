@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { ambilSession } from "@/lib/session";
+import LogoutButton from "@/components/auth/LogoutButton";
 
 export const dynamic = "force-dynamic";
 
@@ -17,13 +18,19 @@ export default async function DashboardPenjual() {
   return (
     <main className="min-h-screen bg-jruek-cream px-6 py-10 text-jruek-brown">
       <div className="mx-auto max-w-6xl">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-jruek-orange">
-          Dashboard Penjual
-        </p>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-jruek-orange">
+              Dashboard Penjual
+            </p>
 
-        <h1 className="mt-2 text-3xl font-extrabold">
-          Halo, {session.nama}
-        </h1>
+            <h1 className="mt-2 text-3xl font-extrabold">
+              Halo, {session.nama}
+            </h1>
+          </div>
+
+          <LogoutButton />
+        </div>
 
         <p className="mt-2 text-sm text-jruek-brown/70">
           Kamu punya {products.length} produk.
