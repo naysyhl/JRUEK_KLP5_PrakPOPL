@@ -10,6 +10,7 @@ export default function AuthForm() {
 
   const [mode, setMode] = useState("masuk");
   const [error, setError] = useState("");
+  const [sukses, setSukses] = useState("");
   const [form, setForm] = useState({
     nama: "",
     email: "",
@@ -27,21 +28,51 @@ export default function AuthForm() {
   function gantiMode(modeBaru) {
     setMode(modeBaru);
     setError("");
+    setSukses("");
   }
 
-  function handleSubmit(e) {
+    async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    setSukses("");
 
     if (isDaftar && form.password !== form.konfirmasi) {
       setError("Konfirmasi password tidak sama.");
       return;
     }
 
-    // TODO: sambungkan ke API backend (Express.js) nanti
-    console.log(mode, form);
+    if (isDaftar) {
+      try {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama: form.nama,
+            email: form.email,
+            password: form.password,
+            peran: form.peran,
+          }),
+        });
 
-    // Setelah login/daftar berhasil, kembali ke Home
+        const data = await res.json();
+
+        if (!res.ok) {
+          setError(data.message || "Gagal daftar.");
+          return;
+        }
+
+        setSukses("Akun berhasil dibuat. Silakan masuk.");
+        setForm({ ...form, password: "", konfirmasi: "" });
+        setMode("masuk");
+      } catch {
+        setError("Tidak bisa terhubung ke server.");
+      }
+
+      return;
+    }
+
+    // TODO: sambungkan login ke API (langkah berikutnya)
+    console.log(mode, form);
     router.push("/dashboard/pembeli");
   }
 
@@ -214,6 +245,12 @@ export default function AuthForm() {
         {error && (
           <p className="text-sm font-semibold text-red-600">
             {error}
+          </p>
+        )}
+
+                {sukses && (
+          <p className="text-sm font-semibold text-green-700">
+            {sukses}
           </p>
         )}
 
