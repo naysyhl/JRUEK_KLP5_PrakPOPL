@@ -71,9 +71,28 @@ export default function AuthForm() {
       return;
     }
 
-    // TODO: sambungkan login ke API (langkah berikutnya)
-    console.log(mode, form);
-    router.push("/dashboard/pembeli");
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: form.email,
+          password: form.password,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.message || "Gagal masuk.");
+        return;
+      }
+
+      router.push(data.redirect);
+      router.refresh();
+    } catch {
+      setError("Tidak bisa terhubung ke server.");
+    }
   }
 
   const inputClass =
