@@ -1,17 +1,64 @@
+
 "use client";
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useState } from "react";
-
-import { products } from "@/data/product";
+import { useEffect, useState } from "react";
 
 export default function ProductDetailPage() {
   const { id } = useParams();
 
-  const product = products.find(
-    (item) => item.id === Number(id)
-  );
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchProduct() {
+      try {
+        const response = await fetch("/api/products");
+
+        if (!response.ok) {
+          throw new Error("Gagal mengambil data produk.");
+        }
+
+        const data = await response.json();
+
+        const selectedProduct = data.find(
+          (item) => item.id === Number(id)
+        );
+
+        setProduct(selectedProduct || null);
+      } catch (err) {
+        console.error("Gagal mengambil produk:", err);
+        setError("Gagal memuat produk. Silakan coba lagi.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    if (id) {
+      fetchProduct();
+    }
+  }, [id]);
+
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-jruek-cream px-6 py-20 text-center text-jruek-brown">
+        Memuat detail produk...
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="min-h-screen bg-jruek-cream px-6 py-20 text-center">
+        <p className="text-red-600">{error}</p>
+        <Link href="/explore" className="mt-6 inline-block text-jruek-orange">
+          Kembali ke Explore
+        </Link>
+      </main>
+    );
+  }
 
   if (!product) {
     return (
@@ -106,22 +153,15 @@ function ProductDetail({ product }) {
 
   return (
     <main className="min-h-screen bg-jruek-cream">
-      {/* Breadcrumb */}
       <div className="mx-auto max-w-6xl px-6 pt-8">
         <div className="flex flex-wrap items-center gap-2 text-sm text-jruek-brown/60">
-          <Link
-            href="/"
-            className="hover:text-jruek-orange"
-          >
+          <Link href="/" className="hover:text-jruek-orange">
             Home
           </Link>
 
           <span>/</span>
 
-          <Link
-            href="/explore"
-            className="hover:text-jruek-orange"
-          >
+          <Link href="/explore" className="hover:text-jruek-orange">
             Explore
           </Link>
 
@@ -133,10 +173,8 @@ function ProductDetail({ product }) {
         </div>
       </div>
 
-      {/* Detail Produk */}
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="grid gap-10 lg:grid-cols-2">
-          {/* Gambar Produk */}
           <div className="overflow-hidden rounded-3xl bg-white shadow-sm">
             <div className="aspect-square w-full">
               <img
@@ -147,7 +185,6 @@ function ProductDetail({ product }) {
             </div>
           </div>
 
-          {/* Informasi Produk */}
           <div className="flex flex-col justify-center">
             <div className="mb-4 flex flex-wrap items-center gap-3">
               <span className="rounded-full bg-jruek-orange/10 px-4 py-2 text-sm font-semibold text-jruek-orange">
@@ -171,12 +208,9 @@ function ProductDetail({ product }) {
               {product.deskripsiSingkat}
             </p>
 
-            {/* Favorit */}
             <button
               type="button"
-              onClick={() =>
-                setIsFavorite((prev) => !prev)
-              }
+              onClick={() => setIsFavorite((prev) => !prev)}
               className="mt-6 flex w-fit items-center gap-2 text-sm font-semibold text-jruek-brown"
             >
               <span className="text-2xl">
@@ -188,7 +222,6 @@ function ProductDetail({ product }) {
                 : "Tambah ke favorit"}
             </button>
 
-            {/* Jumlah */}
             <div className="mt-8">
               <p className="mb-3 text-sm font-semibold text-jruek-brown">
                 Jumlah
@@ -217,7 +250,6 @@ function ProductDetail({ product }) {
               </div>
             </div>
 
-            {/* Keranjang */}
             <button
               type="button"
               onClick={tambahKeKeranjang}
@@ -231,7 +263,6 @@ function ProductDetail({ product }) {
         </div>
       </section>
 
-      {/* Cerita Produk */}
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="max-w-3xl">
@@ -258,18 +289,11 @@ function ProductDetail({ product }) {
         </div>
       </section>
 
-      {/* Informasi */}
       <section className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid gap-6 md:grid-cols-3">
-          <InfoCard
-            title="Asal Daerah"
-            value={product.daerah}
-          />
+          <InfoCard title="Asal Daerah" value={product.daerah} />
 
-          <InfoCard
-            title="Kategori"
-            value={product.kategori}
-          />
+          <InfoCard title="Kategori" value={product.kategori} />
 
           <InfoCard
             title="Harga"
@@ -278,7 +302,6 @@ function ProductDetail({ product }) {
         </div>
       </section>
 
-      {/* Kembali */}
       <section className="mx-auto max-w-6xl px-6 pb-16">
         <Link
           href="/explore"

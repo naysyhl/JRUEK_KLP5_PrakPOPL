@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 /* =====================================================
    DATA PRODUK
@@ -254,7 +255,6 @@ function FeatureRow({
         {/* Container foto */}
 
         <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-white/40 shadow-2xl shadow-jruek-brown/15">
-
           <Photo
             src={image.src}
             name={image.name}
@@ -279,11 +279,8 @@ function FeatureRow({
           {/* Label kaca di bawah */}
 
           <div className="absolute bottom-5 left-5 right-5">
-
             <div className="inline-flex max-w-full items-center rounded-2xl border border-white/30 bg-white/15 px-5 py-3 text-white shadow-lg backdrop-blur-xl">
-
               <div>
-
                 <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/60">
                   JRUEK
                 </p>
@@ -291,15 +288,11 @@ function FeatureRow({
                 <p className="mt-1 text-sm font-bold md:text-base">
                   {image.name}
                 </p>
-
               </div>
-
             </div>
-
           </div>
         </div>
       </div>
-
 
       {/* =================================================
           TEKS
@@ -321,11 +314,9 @@ function FeatureRow({
           }
         `}
       >
-
         {/* Nomor + label */}
 
         <div className="mb-5 flex items-center gap-3">
-
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-jruek-orange text-sm font-black text-white">
             {number}
           </span>
@@ -333,9 +324,7 @@ function FeatureRow({
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-jruek-orange md:text-sm">
             {label}
           </span>
-
         </div>
-
 
         {/* Judul */}
 
@@ -343,24 +332,20 @@ function FeatureRow({
           {title}
         </h3>
 
-
         {/* Deskripsi */}
 
         <p className="mt-5 max-w-lg text-base leading-8 text-jruek-brown/65 md:text-lg">
           {text}
         </p>
 
-
         {/* List */}
 
         <ul className="mt-7 space-y-4">
-
           {points.map((point) => (
             <li
               key={point}
               className="flex items-start gap-3"
             >
-
               <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-jruek-orange text-[10px] font-black text-white">
                 ✓
               </span>
@@ -368,17 +353,13 @@ function FeatureRow({
               <span className="text-sm leading-6 text-jruek-brown/75 md:text-base">
                 {point}
               </span>
-
             </li>
           ))}
-
         </ul>
-
       </div>
     </div>
   );
 }
-
 
 /* =====================================================
    HOME
@@ -492,7 +473,6 @@ export default function Home() {
         }
       `}</style>
 
-
       {/* =================================================
           NAVBAR
           ================================================= */}
@@ -504,14 +484,12 @@ export default function Home() {
             : "bg-transparent"
         }`}
       >
-
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
 
-          <a
+          <Link
             href="/"
             className="flex items-center gap-2.5"
           >
-
             {/* HANYA BAGIAN INI YANG DIGANTI DARI J MENJADI FOTO LOGO */}
 
             <img
@@ -523,11 +501,9 @@ export default function Home() {
             <span className="text-xl font-extrabold tracking-tight text-white">
               JRUEK
             </span>
-          </a>
-
+          </Link>
 
           <div className="hidden items-center gap-9 md:flex">
-
             {[
               ["#home", "Beranda"],
               ["#about", "Tentang Kami"],
@@ -541,9 +517,7 @@ export default function Home() {
                 {label}
               </a>
             ))}
-
           </div>
-
 
           <a
             href="/login"
@@ -554,7 +528,6 @@ export default function Home() {
 
         </nav>
       </header>
-
 
       {/* =================================================
           HERO
@@ -585,13 +558,11 @@ export default function Home() {
 
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-black/40 to-transparent" />
 
-
         <div className="mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-6 pb-16 pt-28 lg:grid-cols-[1fr_0.85fr] lg:px-10">
 
           {/* Teks */}
 
           <div>
-
             <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm text-white/90 backdrop-blur-md">
 
               <span className="h-2 w-2 rounded-full bg-jruek-yellow" />
@@ -600,11 +571,9 @@ export default function Home() {
 
             </p>
 
-
             <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">
               Kenali rasa, cerita, dan asal makanan fermentasi Indonesia.
             </h1>
-
 
             <p className="mt-6 max-w-xl text-lg leading-8 text-white/80">
               Temukan makanan fermentasi dari berbagai daerah,
@@ -612,11 +581,9 @@ export default function Home() {
               rasa Nusantara dalam satu tempat.
             </p>
 
-
             {/* Statistik */}
 
             <dl className="mt-8 flex flex-wrap gap-3">
-
               <div className="flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md">
 
                 <dt className="text-sm text-white/70">
@@ -629,7 +596,6 @@ export default function Home() {
 
               </div>
 
-
               <div className="flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md">
 
                 <dt className="text-sm text-white/70">
@@ -641,9 +607,7 @@ export default function Home() {
                 </dd>
 
               </div>
-
             </dl>
-
 
             {/* Tombol */}
 
@@ -656,7 +620,6 @@ export default function Home() {
                 Jelajahi produk
               </a>
 
-
               <a
                 href="#about"
                 className="rounded-full border border-white/30 bg-white/10 px-7 py-3.5 font-semibold text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -665,30 +628,23 @@ export default function Home() {
               </a>
 
             </div>
-
           </div>
-
 
           {/* Foto jalan otomatis */}
 
           <div className="jr-wrap jr-fade relative h-[480px] overflow-hidden lg:h-[700px]">
-
             <div className="flex gap-4">
-
               {marqueeCols.map((c, i) => (
                 <MarqueeColumn
                   key={i}
                   {...c}
                 />
               ))}
-
             </div>
-
           </div>
 
         </div>
       </section>
-
 
       {/* =================================================
           ABOUT / SECTION KEDUA
@@ -705,7 +661,6 @@ export default function Home() {
         <div className="pointer-events-none absolute -left-40 top-40 h-96 w-96 rounded-full bg-jruek-orange/10 blur-[120px]" />
 
         <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-jruek-yellow/10 blur-[120px]" />
-
 
         <div className="relative mx-auto max-w-7xl">
 
@@ -733,7 +688,6 @@ export default function Home() {
 
           </div>
 
-
           {/* =================================================
               DUA FEATURE
               ================================================= */}
@@ -759,7 +713,6 @@ export default function Home() {
               flip={false}
             />
 
-
             {/* ================= ROW 2 ================= */}
 
             <FeatureRow
@@ -780,11 +733,8 @@ export default function Home() {
             />
 
           </div>
-
         </div>
-
       </section>
-
 
       {/* =================================================
           EXPLORE
@@ -800,7 +750,6 @@ export default function Home() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
 
             <div>
-
               <h2 className="text-3xl font-bold md:text-5xl">
                 Jelajahi produk
               </h2>
@@ -808,9 +757,7 @@ export default function Home() {
               <p className="mt-3 text-lg text-jruek-brown/70">
                 Pilih daerah untuk melihat makanan fermentasi khasnya.
               </p>
-
             </div>
-
 
             {/* Filter daerah */}
 
@@ -819,9 +766,7 @@ export default function Home() {
               role="group"
               aria-label="Filter daerah"
             >
-
               {["Semua", ...regions].map((r) => (
-
                 <button
                   key={r}
                   onClick={() => setRegion(r)}
@@ -834,27 +779,21 @@ export default function Home() {
                 >
                   {r}
                 </button>
-
               ))}
-
             </div>
 
           </div>
 
-
           {/* Product cards */}
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
             {visible.map((p) => (
-
               <article
                 key={p.name}
                 className="group overflow-hidden rounded-2xl border border-jruek-brown/10 bg-white transition hover:shadow-xl hover:shadow-jruek-brown/10"
               >
 
                 <div className="relative h-56 overflow-hidden">
-
                   <Photo
                     src={p.src}
                     name={p.name}
@@ -864,12 +803,9 @@ export default function Home() {
                   <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-jruek-brown backdrop-blur">
                     {p.origin}
                   </span>
-
                 </div>
 
-
                 <div className="p-6">
-
                   <h3 className="text-xl font-bold">
                     {p.name}
                   </h3>
@@ -881,19 +817,14 @@ export default function Home() {
                   <button className="mt-5 text-sm font-semibold text-jruek-orange transition hover:text-jruek-brown">
                     Lihat detail
                   </button>
-
                 </div>
 
               </article>
-
             ))}
-
           </div>
 
         </div>
-
       </section>
-
 
       {/* =================================================
           CTA
@@ -911,7 +842,6 @@ export default function Home() {
 
         <div className="absolute inset-0 -z-10 bg-jruek-brown/85" />
 
-
         <div className="mx-auto max-w-3xl">
 
           <h2 className="text-3xl font-bold md:text-5xl">
@@ -923,7 +853,6 @@ export default function Home() {
             dari berbagai daerah Indonesia bersama JRUEK.
           </p>
 
-
           <a
             href="#explore"
             className="mt-9 inline-block rounded-full bg-jruek-orange px-8 py-4 font-semibold transition hover:bg-white hover:text-jruek-brown"
@@ -932,9 +861,7 @@ export default function Home() {
           </a>
 
         </div>
-
       </section>
-
 
       {/* =================================================
           FOOTER
@@ -947,7 +874,6 @@ export default function Home() {
           {/* Brand */}
 
           <div>
-
             <div className="flex items-center gap-2.5">
 
               {/* HANYA BAGIAN INI YANG DIGANTI DARI J MENJADI FOTO LOGO */}
@@ -967,20 +893,16 @@ export default function Home() {
             <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">
               Kenali rasa, cerita, dan asal makanan fermentasi khas Indonesia.
             </p>
-
           </div>
-
 
           {/* Menu */}
 
           <div>
-
             <h4 className="font-semibold">
               Menu
             </h4>
 
             <ul className="mt-4 space-y-2 text-sm text-white/65">
-
               <li>
                 <a
                   href="#home"
@@ -1007,41 +929,32 @@ export default function Home() {
                   Explore
                 </a>
               </li>
-
             </ul>
-
           </div>
-
 
           {/* Daerah */}
 
           <div>
-
             <h4 className="font-semibold">
               Daerah
             </h4>
 
             <ul className="mt-4 space-y-2 text-sm text-white/65">
-
               {regions.slice(0, 4).map((r) => (
                 <li key={r}>
                   {r}
                 </li>
               ))}
-
             </ul>
-
           </div>
 
         </div>
-
 
         <div className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-6 text-sm text-white/50">
           © 2026 JRUEK. All rights reserved.
         </div>
 
       </footer>
-
     </main>
   );
 }
