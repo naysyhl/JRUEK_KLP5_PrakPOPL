@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import SearchProduct from "@/components/SearchProduct";
+import { tentukanRegion } from "@/lib/region";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -28,21 +29,21 @@ const categories = [
 
 const regions = [
   {
+    id: "aceh",
     name: "Aceh",
     description: "Rasa khas ujung barat Nusantara",
-    count: "12+ produk",
     image: "/foods/jruek-drien.jpg",
   },
   {
+    id: "sumatra",
     name: "Sumatra",
     description: "Tradisi fermentasi dari pulau Sumatra",
-    count: "18+ produk",
     image: "/foods/tempoyak.jpg",
   },
   {
+    id: "jawa",
     name: "Jawa",
     description: "Warisan rasa dari tanah Jawa",
-    count: "24+ produk",
     image: "/foods/oncom.jpg",
   },
 ];
@@ -85,6 +86,31 @@ export default function DashboardPembeli() {
   const [orders, setOrders] = useState([]);
   const [loadingOrders, setLoadingOrders] = useState(true);
   const [orderError, setOrderError] = useState("");
+
+  const [namaPengguna, setNamaPengguna] = useState("");
+
+  /* ========================================================
+     MENGAMBIL NAMA PENGGUNA YANG SEDANG LOGIN
+  ======================================================== */
+
+  useEffect(() => {
+    async function fetchNamaPengguna() {
+      try {
+        const response = await fetch("/api/auth/me", {
+          cache: "no-store",
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+        setNamaPengguna(data.nama || "");
+      } catch (error) {
+        console.error("Gagal mengambil nama pengguna:", error);
+      }
+    }
+
+    fetchNamaPengguna();
+  }, []);
 
   /* ========================================================
      MENGAMBIL PRODUK DARI API
@@ -310,6 +336,13 @@ export default function DashboardPembeli() {
     }
   };
 
+  // Menghitung jumlah produk per daerah dari data database.
+  const jumlahPerRegion = products.reduce((hasil, product) => {
+    const id = tentukanRegion(product.origin);
+    hasil[id] = (hasil[id] || 0) + 1;
+    return hasil;
+  }, {});
+
   return (
     <main
       className={`${display.variable} ${body.variable} min-h-screen overflow-x-hidden bg-[#F7F4F0] font-[family-name:var(--font-body)] text-[#632713]`}
@@ -318,6 +351,7 @@ export default function DashboardPembeli() {
         search={search}
         setSearch={setSearch}
         cartCount={cartCount}
+        namaPengguna={namaPengguna}
       />
 
       {/* QUICK CATEGORY BAR */}
@@ -551,7 +585,15 @@ export default function DashboardPembeli() {
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {regions.map((region) => (
-              <RegionCard key={region.name} region={region} />
+              <RegionCard
+                key={region.id}
+                region={region}
+                jumlah={
+                  loadingProducts || productError
+                    ? null
+                    : jumlahPerRegion[region.id] || 0
+                }
+              />
             ))}
           </div>
         </section>
@@ -856,7 +898,12 @@ export default function DashboardPembeli() {
    HEADER MARKETPLACE
 ========================================================== */
 
-function MarketplaceHeader({ search, setSearch, cartCount }) {
+function MarketplaceHeader({ search, setSearch, cartCount, namaPengguna }) {
+  const inisial = namaPengguna
+    ? namaPengguna.charAt(0).toUpperCase()
+    : "?";
+  const namaDepan = namaPengguna ? namaPengguna.split(" ")[0] : "Akun";
+
   return (
     <>
       <div className="hidden bg-[#632713] text-[#FDE3CF] md:block">
@@ -944,10 +991,11 @@ function MarketplaceHeader({ search, setSearch, cartCount }) {
               className="hidden items-center gap-2 rounded-full bg-[#632713] py-1 pl-1 pr-4 text-[#FDE3CF] transition hover:bg-[#EC6426] sm:flex"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8A91F] text-sm font-extrabold text-[#632713]">
-                U
+                {inisial}
               </span>
 
-              <span className="text-sm font-bold">Ulya</span>
+              <span className="text-sm font-bold">{namaDepan}</span>
+              
             </Link>
           </div>
         </div>
@@ -1018,10 +1066,10 @@ function Shortcut({ icon, title, text, href }) {
    REGION CARD
 ========================================================== */
 
-function RegionCard({ region }) {
+function RegionCard({ region, jumlah }) {
   return (
     <Link
-      href="/region"
+      href={`/region#${region.id}`}
       className="group relative h-[270px] overflow-hidden rounded-2xl"
     >
       <img
@@ -1034,7 +1082,7 @@ function RegionCard({ region }) {
 
       <div className="absolute inset-x-5 bottom-5">
         <span className="rounded-full bg-[#F8A91F] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#632713]">
-          {region.count}
+          {jumlah === null ? "Lihat produk" : `${jumlah} produk`}
         </span>
 
         <h3 className={`${H} mt-3 text-2xl font-extrabold text-[#FDE3CF]`}>
