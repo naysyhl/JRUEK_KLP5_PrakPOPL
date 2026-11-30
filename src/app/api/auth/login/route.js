@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { buatSession } from "@/lib/session";
+import { logger } from "@/lib/logger";
 
 export async function POST(request) {
   try {
@@ -24,6 +25,8 @@ export async function POST(request) {
       : false;
 
     if (!cocok) {
+      logger.warn("Login gagal", { email });
+
       return NextResponse.json(
         { message: "Email atau password salah." },
         { status: 401 }
@@ -32,6 +35,8 @@ export async function POST(request) {
 
     await buatSession(user);
 
+    logger.info("Login berhasil", { userId: user.id, role: user.role });
+
     const redirect =
       user.role === "PENJUAL"
         ? "/dashboard/penjual"
@@ -39,7 +44,7 @@ export async function POST(request) {
 
     return NextResponse.json({ message: "Berhasil masuk.", redirect });
   } catch (error) {
-    console.error("Gagal login:", error);
+    logger.error("Gagal login", { error });
 
     return NextResponse.json(
       { message: "Terjadi kesalahan pada server." },

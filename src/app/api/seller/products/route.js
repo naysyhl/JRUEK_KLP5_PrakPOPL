@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { ambilSession } from "@/lib/session";
 import { validasiProduk } from "@/lib/validasiProduk";
+import { logger } from "@/lib/logger";
 
 export async function POST(request) {
   try {
@@ -25,12 +26,17 @@ export async function POST(request) {
       data: { ...data, sellerId: session.id },
     });
 
+    logger.info("Produk ditambahkan", {
+      userId: session.id,
+      productId: product.id,
+    });
+
     return NextResponse.json(
       { message: "Produk berhasil ditambahkan.", product },
       { status: 201 }
     );
   } catch (error) {
-    console.error("Gagal menambah produk:", error);
+    logger.error("Gagal menambah produk", { error });
 
     return NextResponse.json(
       { message: "Terjadi kesalahan pada server." },

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { prisma } from "@/lib/prisma";
+import { logger } from "@/lib/logger";
 
 export async function POST(request) {
   try {
@@ -35,6 +37,8 @@ export async function POST(request) {
     const sudahAda = await prisma.user.findUnique({ where: { email } });
 
     if (sudahAda) {
+      logger.warn("Daftar ditolak, email sudah terdaftar", { email });
+
       return NextResponse.json(
         { message: "Email sudah terdaftar." },
         { status: 409 }
@@ -48,12 +52,14 @@ export async function POST(request) {
       select: { id: true, nama: true, email: true, role: true },
     });
 
+    logger.info("Akun baru dibuat", { userId: user.id, role: user.role });
+
     return NextResponse.json(
       { message: "Akun berhasil dibuat.", user },
       { status: 201 }
     );
   } catch (error) {
-    console.error("Gagal daftar:", error);
+    logger.error("Gagal daftar", { error });
 
     return NextResponse.json(
       { message: "Terjadi kesalahan pada server." },

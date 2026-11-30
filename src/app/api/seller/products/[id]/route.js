@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { ambilSession } from "@/lib/session";
 import { validasiProduk } from "@/lib/validasiProduk";
+import { logger } from "@/lib/logger";
 
 async function cekPemilik(params) {
   const session = await ambilSession();
@@ -46,12 +47,17 @@ export async function PUT(request, { params }) {
       data,
     });
 
+    logger.info("Produk diubah", {
+      userId: cek.product.sellerId,
+      productId: product.id,
+    });
+
     return NextResponse.json({
       message: "Produk berhasil diperbarui.",
       product,
     });
   } catch (error) {
-    console.error("Gagal mengubah produk:", error);
+    logger.error("Gagal mengubah produk", { error });
 
     return NextResponse.json(
       { message: "Terjadi kesalahan pada server." },
@@ -73,9 +79,14 @@ export async function DELETE(request, { params }) {
 
     await prisma.product.delete({ where: { id: cek.product.id } });
 
+    logger.info("Produk dihapus", {
+      userId: cek.product.sellerId,
+      productId: cek.product.id,
+    });
+
     return NextResponse.json({ message: "Produk berhasil dihapus." });
   } catch (error) {
-    console.error("Gagal menghapus produk:", error);
+    logger.error("Gagal menghapus produk", { error });
 
     return NextResponse.json(
       { message: "Terjadi kesalahan pada server." },
