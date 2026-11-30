@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { ambilSession } from "@/lib/session";
 import SellerHeader from "@/components/seller/SellerHeader";
 import LogoutButton from "@/components/auth/LogoutButton";
+import ProfilForm from "@/components/seller/ProfilForm";
 import { display, body } from "@/lib/fonts";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +19,14 @@ export default async function ProfilPenjual() {
 
   const user = await prisma.user.findUnique({
     where: { id: session.id },
-    select: { nama: true, email: true, createdAt: true },
+    select: {
+      nama: true,
+      email: true,
+      createdAt: true,
+      namaToko: true,
+      noHp: true,
+      alamat: true,
+    },
   });
 
   if (!user) redirect("/login");
@@ -98,13 +106,14 @@ export default async function ProfilPenjual() {
           </div>
         </section>
 
-        <section className="mt-4 rounded-2xl border-2 border-dashed border-[#EC6426]/30 bg-[#FFF8F2] p-6 text-center">
-          <p className="text-sm font-bold">Info toko menyusul</p>
-          <p className="mt-1 text-xs text-[#632713]/60">
-            Nama toko, nomor HP, dan alamat bisa diatur di sini setelah fitur
-            profil lengkap (US-19) selesai.
-          </p>
-        </section>
+        <ProfilForm
+          profil={{
+            nama: user.nama,
+            namaToko: user.namaToko,
+            noHp: user.noHp,
+            alamat: user.alamat,
+          }}
+        />
 
         <section className="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl bg-white p-6 shadow-[0_2px_12px_rgba(99,39,19,0.04)] sm:flex-row">
           <div className="text-center sm:text-left">

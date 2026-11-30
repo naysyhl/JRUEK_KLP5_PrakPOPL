@@ -29,6 +29,10 @@ model User {
   role      Role      @default(PEMBELI)
   createdAt DateTime  @default(now())
 
+  namaToko  String?
+  noHp      String?
+  alamat    String?
+
   products  Product[]
   cart      Cart?
   orders    Order[]
