@@ -77,6 +77,20 @@ export async function DELETE(request, { params }) {
       );
     }
 
+    const sudahDipesan = await prisma.orderItem.count({
+      where: { productId: cek.product.id },
+    });
+
+    if (sudahDipesan > 0) {
+      return NextResponse.json(
+        {
+          message:
+            "Produk ini sudah pernah dipesan, jadi tidak bisa dihapus. Atur stoknya jadi 0 saja.",
+        },
+        { status: 409 }
+      );
+    }
+
     await prisma.product.delete({ where: { id: cek.product.id } });
 
     logger.info("Produk dihapus", {

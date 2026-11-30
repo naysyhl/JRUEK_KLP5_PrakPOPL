@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { prisma } from "@/lib/prisma";
 import { ambilSession } from "@/lib/session";
-import LogoutButton from "@/components/auth/LogoutButton";
+import SellerHeader from "@/components/seller/SellerHeader";
 import DeleteProductButton from "@/components/seller/DeleteProductButton";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +42,10 @@ export default async function DashboardPenjual() {
     orderBy: { id: "asc" },
   });
 
+    const pesananBaru = await prisma.orderItem.count({
+    where: { status: "MENUNGGU", product: { sellerId: session.id } },
+  });
+
   const totalStok = products.reduce((sum, p) => sum + p.stok, 0);
   const stokMenipis = products.filter((p) => p.stok <= 10).length;
   const nilaiStok = products.reduce((sum, p) => sum + p.harga * p.stok, 0);
@@ -57,63 +61,11 @@ export default async function DashboardPenjual() {
     <main
       className={`${display.variable} ${body.variable} min-h-screen overflow-x-hidden bg-[#F7F4F0] font-[family-name:var(--font-body)] text-[#632713]`}
     >
-      {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-[#632713]/8 bg-[#FFF8F2]/95 shadow-sm backdrop-blur-xl">
-        <div className="mx-auto flex h-[70px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
-          <Link href="/" className="flex shrink-0 items-center">
-            <img
-              src="/logo.png"
-              alt="JRUEK"
-              className="h-10 w-10 object-contain sm:h-11 sm:w-11"
-            />
-
-            <div className="ml-2 leading-none">
-              <p className={`${H} text-xl font-extrabold tracking-tight`}>
-                JRUEK
-              </p>
-
-              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#EC6426]">
-                Seller Center
-              </p>
-            </div>
-          </Link>
-
-          <nav className="hidden items-center gap-1 md:flex">
-            <span className="rounded-full bg-[#632713] px-5 py-2 text-sm font-bold text-[#FDE3CF]">
-              Produk
-            </span>
-
-            <Link
-              href="/dashboard/penjual/pesanan"
-              className="rounded-full px-5 py-2 text-sm font-semibold text-[#632713] transition hover:bg-[#FDE3CF]"
-            >
-              Pesanan
-            </Link>
-
-            
-            <span className="flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-[#632713]/40">
-              Profil
-              <span className="rounded-full bg-[#FDE3CF] px-2 py-0.5 text-[9px] font-bold text-[#EC6426]">
-                Segera
-              </span>
-            </span>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-2 rounded-full bg-white py-1 pl-1 pr-4 ring-1 ring-[#632713]/10 sm:flex">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8A91F] text-sm font-extrabold text-[#632713]">
-                {session.nama?.[0]?.toUpperCase() ?? "P"}
-              </span>
-
-              <span className="max-w-[120px] truncate text-sm font-bold">
-                {session.nama}
-              </span>
-            </div>
-
-            <LogoutButton />
-          </div>
-        </div>
-      </header>
+      <SellerHeader
+        nama={session.nama}
+        active="produk"
+        pesananBaru={pesananBaru}
+      />
 
       <div className="mx-auto max-w-[1400px] px-4 pb-16 pt-6 sm:px-8 lg:px-10">
         {/* BANNER */}
