@@ -21,6 +21,11 @@ export default function CheckoutPage() {
           cache: "no-store",
         });
 
+        if (response.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+
         const data = await response.json();
 
         if (!response.ok) {
@@ -28,6 +33,7 @@ export default function CheckoutPage() {
         }
 
         setCart(data);
+        
       } catch (err) {
         setError(err.message);
       } finally {
@@ -233,10 +239,6 @@ export default function CheckoutPage() {
                 </span>
               </div>
 
-              <p className="mt-3 text-xs text-[#8A6859]">
-                Total dihitung ulang oleh server berdasarkan harga
-                produk yang tersimpan di database.
-              </p>
             </aside>
           </div>
         )}

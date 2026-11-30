@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 const statusLabel = {
   MENUNGGU: "Menunggu",
@@ -39,6 +40,7 @@ export default function PesananPage() {
         }
 
         setOrders(data);
+
       } catch (err) {
         setError(err.message);
       } finally {
@@ -128,9 +130,11 @@ export default function PesananPage() {
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         {item.gambar ? (
-                          <img
+                          <Image
                             src={item.gambar}
                             alt={item.namaProduk}
+                            width={64}
+                            height={64}
                             className="h-16 w-16 rounded-xl object-cover"
                           />
                         ) : (

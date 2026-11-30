@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 
 export default function CartPage() {
   const [items, setItems] = useState([]);
@@ -20,6 +21,11 @@ export default function CartPage() {
           cache: "no-store",
         });
 
+        if (response.status === 401) {
+          window.location.href = "/login";
+          return;
+        }
+
         const data = await response.json();
 
         if (!response.ok) {
@@ -29,6 +35,7 @@ export default function CartPage() {
         if (active) {
           setItems(data.items || []);
         }
+
       } catch (err) {
         if (active) {
           setError(err.message || "Terjadi kesalahan.");
@@ -207,14 +214,17 @@ export default function CartPage() {
                     key={item.id}
                     className="flex flex-col gap-4 rounded-2xl border border-[#F1D8C8] bg-white p-5 sm:flex-row"
                   >
-                    <div className="h-28 w-full shrink-0 overflow-hidden rounded-xl bg-[#FDE3CF] sm:w-28">
+                    <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-xl bg-[#FDE3CF] sm:w-28">
                       {product.gambar ? (
-                        <img
+                        <Image
                           src={product.gambar}
                           alt={product.nama}
-                          className="h-full w-full object-cover"
+                          fill
+                          sizes="(min-width: 640px) 112px, 100vw"
+                          className="object-cover"
                         />
                       ) : (
+                        
                         <div className="flex h-full items-center justify-center text-sm text-[#8B6658]">
                           Tidak ada gambar
                         </div>
@@ -232,6 +242,13 @@ export default function CartPage() {
                         <p className="mt-2 font-semibold text-[#EC6426]">
                           {formatRupiah(Number(product.harga))}
                         </p>
+
+                        <p className="mt-1 text-xs text-[#8B6658]">
+                          {product.stok > 0
+                            ? `Stok tersedia: ${product.stok}`
+                            : "Stok habis"}
+                        </p>
+
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -251,9 +268,9 @@ export default function CartPage() {
                             {item.quantity}
                           </span>
 
-                          <button
+                                                    <button
                             type="button"
-                            disabled={isProcessing}
+                            disabled={isProcessing || item.quantity >= product.stok}
                             onClick={() =>
                               updateQuantity(product.id, item.quantity + 1)
                             }
@@ -261,6 +278,8 @@ export default function CartPage() {
                           >
                             +
                           </button>
+
+
                         </div>
 
                         <button

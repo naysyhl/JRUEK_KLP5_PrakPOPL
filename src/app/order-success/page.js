@@ -4,6 +4,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+const statusLabel = {
+  MENUNGGU: "Menunggu",
+  DIPROSES: "Diproses",
+  DIKIRIM: "Dikirim",
+  SELESAI: "Selesai",
+  DIBATALKAN: "Dibatalkan",
+};
+
 export default function OrderSuccessPage() {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -147,7 +155,7 @@ export default function OrderSuccessPage() {
               Status
             </span>
             <span className="font-semibold">
-              {order.status.replaceAll("_", " ")}
+              {statusLabel[order.status] || order.status}
             </span>
           </div>
 

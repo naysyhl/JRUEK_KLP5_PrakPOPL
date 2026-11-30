@@ -1097,7 +1097,7 @@ function MarketplaceProduct({
         </button>
       </div>
 
-      <div className="p-3 sm:p-4">
+            <div className="p-3 sm:p-4">
         <p className="truncate text-[10px] text-[#632713]/50 sm:text-[11px]">
           {product.origin}
         </p>
@@ -1134,10 +1134,16 @@ function MarketplaceProduct({
           <button
             type="button"
             onClick={onAdd}
-            disabled={adding}
+            disabled={adding || product.stock <= 0}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FDE3CF] text-[#632713] transition hover:bg-[#EC6426] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:h-9 sm:w-9"
             aria-label={`Tambah ${product.name}`}
-            title={adding ? "Menambahkan..." : "Tambah ke keranjang"}
+            title={
+              product.stock <= 0
+                ? "Stok habis"
+                : adding
+                  ? "Menambahkan..."
+                  : "Tambah ke keranjang"
+            }
           >
             {adding ? (
               <span className="text-xs font-bold">...</span>
@@ -1146,7 +1152,16 @@ function MarketplaceProduct({
             )}
           </button>
         </div>
+
+        {product.stock <= 0 && (
+          <p className="mt-2 text-[10px] font-bold text-red-600 sm:text-xs">
+            Stok habis
+          </p>
+        )}
       </div>
+
+      
+
     </article>
   );
 }

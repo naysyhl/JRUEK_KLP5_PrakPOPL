@@ -45,12 +45,15 @@ export async function PATCH(request, { params }) {
       );
     }
 
-    const cartItem = await prisma.cartItem.findUnique({
+        const cartItem = await prisma.cartItem.findUnique({
       where: {
         cartId_productId: {
           cartId: cart.id,
           productId,
         },
+      },
+      include: {
+        product: true,
       },
     });
 
@@ -58,6 +61,16 @@ export async function PATCH(request, { params }) {
       return NextResponse.json(
         { message: "Produk tidak ada di keranjang." },
         { status: 404 }
+      );
+    }
+
+    // Jumlah tidak boleh melebihi stok yang tersedia.
+    if (quantity > cartItem.product.stok) {
+      return NextResponse.json(
+        {
+          message: `Stok ${cartItem.product.nama} hanya tersisa ${cartItem.product.stok}.`,
+        },
+        { status: 400 }
       );
     }
 
@@ -73,6 +86,7 @@ export async function PATCH(request, { params }) {
       },
     });
 
+    
     return NextResponse.json({
       message: "Jumlah produk berhasil diperbarui.",
       item: updatedItem,

@@ -93,8 +93,10 @@ function ProductDetail({ product }) {
   const [addingToCart, setAddingToCart] = useState(false);
   const [cartError, setCartError] = useState("");
 
+  const stokHabis = Number(product.stok) <= 0;
+
   function tambahJumlah() {
-    setJumlah((prev) => prev + 1);
+    setJumlah((prev) => Math.min(Number(product.stok), prev + 1));
   }
 
   function kurangiJumlah() {
@@ -228,12 +230,18 @@ function ProductDetail({ product }) {
                 <button
                   type="button"
                   onClick={tambahJumlah}
-                  className="px-5 py-3 text-lg hover:bg-jruek-cream"
+                  disabled={stokHabis || jumlah >= Number(product.stok)}
+                  className="px-5 py-3 text-lg hover:bg-jruek-cream disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   +
                 </button>
+                
               </div>
             </div>
+            
+             <p className="mt-3 text-sm text-jruek-brown/60">
+              {stokHabis ? "Stok sedang habis" : `Stok tersedia: ${product.stok}`}
+            </p>
 
             {cartError && (
               <p className="mt-4 text-sm text-red-600">
@@ -254,14 +262,16 @@ function ProductDetail({ product }) {
             <button
               type="button"
               onClick={tambahKeKeranjang}
-              disabled={addingToCart}
+              disabled={addingToCart || stokHabis}
               className="mt-6 rounded-full bg-jruek-orange px-7 py-4 font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {addingToCart
-                ? "Menambahkan..."
-                : addedToCart
-                  ? "✓ Berhasil ditambahkan"
-                  : "Tambah ke Keranjang"}
+              {stokHabis
+                ? "Stok Habis"
+                : addingToCart
+                  ? "Menambahkan..."
+                  : addedToCart
+                    ? "✓ Berhasil ditambahkan"
+                    : "Tambah ke Keranjang"}
             </button>
           </div>
         </div>
