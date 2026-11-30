@@ -1,7 +1,8 @@
+
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import SearchProduct from "@/components/SearchProduct";
 
@@ -17,94 +18,12 @@ const body = Figtree({
 
 const H = "font-[family-name:var(--font-display)]";
 
-/* ==========================================================
-   DATA PRODUK
-========================================================== */
-
-const products = [
-  {
-    id: "jruek-drien",
-    name: "Jruek Drien",
-    origin: "Aceh",
-    price: 45000,
-    sold: 120,
-    rating: "4.9",
-    image: "/foods/jruek-drien.jpg",
-    tag: "Khas Aceh",
-  },
-  {
-    id: "tempoyak",
-    name: "Tempoyak",
-    origin: "Sumatra",
-    price: 38000,
-    sold: 98,
-    rating: "4.8",
-    image: "/foods/tempoyak.jpg",
-    tag: "Terpopuler",
-  },
-  {
-    id: "bekasam",
-    name: "Bekasam",
-    origin: "Sumatra Selatan",
-    price: 42000,
-    sold: 76,
-    rating: "4.8",
-    image: "/foods/bekasam.jpg",
-    tag: "Pilihan Baru",
-  },
-  {
-    id: "oncom",
-    name: "Oncom",
-    origin: "Jawa Barat",
-    price: 32000,
-    sold: 154,
-    rating: "4.9",
-    image: "/foods/oncom.jpg",
-    tag: "Favorit",
-  },
-  {
-    id: "tempe",
-    name: "Tempe",
-    origin: "Jawa",
-    price: 28000,
-    sold: 201,
-    rating: "4.9",
-    image: "/foods/tempe.jpg",
-    tag: "Pilihan Hemat",
-  },
-  {
-    id: "tapai",
-    name: "Tapai Singkong",
-    origin: "Jawa",
-    price: 25000,
-    sold: 87,
-    rating: "4.7",
-    image: "/foods/tapai-singkong.jpg",
-    tag: "Manis",
-  },
-];
-
 const categories = [
-  {
-    name: "Semua Produk",
-    icon: "grid",
-  },
-  {
-    name: "Aceh",
-    icon: "leaf",
-  },
-  {
-    name: "Sumatra",
-    icon: "mountain",
-  },
-  {
-    name: "Jawa",
-    icon: "rice",
-  },
-  {
-    name: "Favorit",
-    icon: "heart",
-  },
+  { name: "Semua Produk", icon: "grid" },
+  { name: "Aceh", icon: "leaf" },
+  { name: "Sumatra", icon: "mountain" },
+  { name: "Jawa", icon: "rice" },
+  { name: "Favorit", icon: "heart" },
 ];
 
 const regions = [
@@ -128,27 +47,22 @@ const regions = [
   },
 ];
 
-const orders = [
-  {
-    id: "#JRK-24091",
-    product: "Jruek Drien",
-    date: "5 Okt 2026",
-    total: 45000,
-    status: "Diproses",
-    image: "/foods/jruek-drien.jpg",
-  },
-  {
-    id: "#JRK-24084",
-    product: "Tempoyak",
-    date: "3 Okt 2026",
-    total: 38000,
-    status: "Dikirim",
-    image: "/foods/tempoyak.jpg",
-  },
-];
-
 const rupiah = (value) =>
-  "Rp" + new Intl.NumberFormat("id-ID").format(value);
+  "Rp" + new Intl.NumberFormat("id-ID").format(value || 0);
+
+/* ==========================================================
+   FORMAT TANGGAL PESANAN
+========================================================== */
+
+const formatTanggal = (tanggal) => {
+  if (!tanggal) return "-";
+
+  return new Date(tanggal).toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
 
 /* ==========================================================
    HALAMAN DASHBOARD PEMBELI
@@ -158,7 +72,129 @@ export default function DashboardPembeli() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("Semua Produk");
   const [favorites, setFavorites] = useState([]);
-  const [cartCount, setCartCount] = useState(2);
+
+  const [products, setProducts] = useState([]);
+  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [productError, setProductError] = useState("");
+
+  const [cartCount, setCartCount] = useState(0);
+  const [cartMessage, setCartMessage] = useState("");
+  const [cartMessageType, setCartMessageType] = useState("");
+  const [addingProductId, setAddingProductId] = useState(null);
+
+  const [orders, setOrders] = useState([]);
+  const [loadingOrders, setLoadingOrders] = useState(true);
+  const [orderError, setOrderError] = useState("");
+
+  /* ========================================================
+     MENGAMBIL PRODUK DARI API
+  ======================================================== */
+
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        setLoadingProducts(true);
+        setProductError("");
+
+        const response = await fetch("/api/products", {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error("Gagal mengambil data produk.");
+        }
+
+        const data = await response.json();
+
+        const productList = Array.isArray(data)
+          ? data
+          : data.products || [];
+
+        setProducts(
+          productList.map((product) => ({
+            id: product.id,
+            name: product.nama,
+            origin: product.daerah,
+            price: Number(product.harga),
+            image: product.gambar || "",
+            tag: product.kategori || "Produk",
+            sold: product.sold ?? null,
+            rating: product.rating ?? null,
+            stock: Number(product.stok ?? 0),
+          }))
+        );
+      } catch (error) {
+        console.error("Gagal mengambil produk:", error);
+        setProductError("Produk gagal dimuat. Silakan coba lagi.");
+      } finally {
+        setLoadingProducts(false);
+      }
+    }
+
+    fetchProducts();
+  }, []);
+
+  /* ========================================================
+     SINKRONISASI JUMLAH KERANJANG DARI DATABASE
+  ======================================================== */
+
+  useEffect(() => {
+    async function fetchCartCount() {
+      try {
+        const response = await fetch("/api/cart", {
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          setCartCount(0);
+          return;
+        }
+
+        const data = await response.json();
+        setCartCount(data.totalItems || 0);
+      } catch (error) {
+        console.error("Gagal mengambil jumlah keranjang:", error);
+      }
+    }
+
+    fetchCartCount();
+  }, []);
+
+  /* ========================================================
+     MENGAMBIL PESANAN DARI DATABASE
+  ======================================================== */
+
+  useEffect(() => {
+    async function fetchOrders() {
+      try {
+        setLoadingOrders(true);
+        setOrderError("");
+
+        const response = await fetch("/api/orders", {
+          cache: "no-store",
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.message || "Gagal mengambil data pesanan."
+          );
+        }
+
+        setOrders(Array.isArray(data) ? data : []);
+      } catch (error) {
+        console.error("Gagal mengambil pesanan:", error);
+        setOrderError(
+          error.message || "Pesanan gagal dimuat."
+        );
+      } finally {
+        setLoadingOrders(false);
+      }
+    }
+
+    fetchOrders();
+  }, []);
 
   /* ========================================================
      FILTER PRODUK
@@ -169,8 +205,8 @@ export default function DashboardPembeli() {
 
     return products.filter((product) => {
       const searchMatch =
-        product.name.toLowerCase().includes(keyword) ||
-        product.origin.toLowerCase().includes(keyword);
+        product.name?.toLowerCase().includes(keyword) ||
+        product.origin?.toLowerCase().includes(keyword);
 
       if (!searchMatch) {
         return false;
@@ -185,10 +221,19 @@ export default function DashboardPembeli() {
       }
 
       return product.origin
-        .toLowerCase()
+        ?.toLowerCase()
         .includes(activeCategory.toLowerCase());
     });
-  }, [search, activeCategory, favorites]);
+  }, [products, search, activeCategory, favorites]);
+
+  /* ========================================================
+     FILTER PESANAN AKTIF
+  ======================================================== */
+
+  const activeOrders = orders.filter(
+    (order) =>
+      !["SELESAI", "DIBATALKAN"].includes(order.status)
+  );
 
   /* ========================================================
      FAVORITE
@@ -211,6 +256,60 @@ export default function DashboardPembeli() {
     setActiveCategory("Semua Produk");
   };
 
+  /* ========================================================
+     TAMBAH PRODUK KE KERANJANG DATABASE
+  ======================================================== */
+
+  const handleAddToCart = async (product) => {
+    try {
+      setAddingProductId(product.id);
+      setCartMessage("");
+      setCartMessageType("");
+
+      const response = await fetch("/api/cart/items", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          productId: product.id,
+          quantity: 1,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Gagal menambahkan produk ke keranjang."
+        );
+      }
+
+      setCartMessage(
+        `${product.name} berhasil ditambahkan ke keranjang.`
+      );
+      setCartMessageType("success");
+
+      const cartResponse = await fetch("/api/cart", {
+        cache: "no-store",
+      });
+
+      if (cartResponse.ok) {
+        const cartData = await cartResponse.json();
+        setCartCount(cartData.totalItems || 0);
+      }
+    } catch (error) {
+      console.error("Gagal menambahkan produk:", error);
+
+      setCartMessage(
+        error.message || "Terjadi kesalahan saat menambahkan produk."
+      );
+      setCartMessageType("error");
+    } finally {
+      setAddingProductId(null);
+    }
+  };
+
   return (
     <main
       className={`${display.variable} ${body.variable} min-h-screen overflow-x-hidden bg-[#F7F4F0] font-[family-name:var(--font-body)] text-[#632713]`}
@@ -221,9 +320,7 @@ export default function DashboardPembeli() {
         cartCount={cartCount}
       />
 
-      {/* ====================================================
-          QUICK CATEGORY BAR
-      ==================================================== */}
+      {/* QUICK CATEGORY BAR */}
 
       <section className="border-b border-[#632713]/8 bg-white">
         <div className="mx-auto flex max-w-[1400px] items-center gap-2 overflow-x-auto px-4 py-3 scrollbar-none sm:px-8 lg:px-10">
@@ -246,14 +343,10 @@ export default function DashboardPembeli() {
       </section>
 
       <div className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8 sm:pb-20 lg:px-10">
-        {/* ==================================================
-            HERO MARKETPLACE
-        ================================================== */}
+        {/* HERO MARKETPLACE */}
 
         <section className="pt-4 sm:pt-6">
           <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
-            {/* Banner utama */}
-
             <Link
               href="/explore"
               className="group relative min-h-[330px] overflow-hidden rounded-2xl bg-[#632713] sm:min-h-[360px]"
@@ -271,9 +364,7 @@ export default function DashboardPembeli() {
                   Jelajah Rasa Nusantara
                 </span>
 
-                <h1
-                  className={`${H} max-w-[580px] text-3xl font-extrabold leading-[1.05] text-[#FDE3CF] sm:text-5xl`}
-                >
+                <h1 className={`${H} max-w-[580px] text-3xl font-extrabold leading-[1.05] text-[#FDE3CF] sm:text-5xl`}>
                   Temukan rasa fermentasi dari berbagai daerah.
                 </h1>
 
@@ -288,8 +379,6 @@ export default function DashboardPembeli() {
                 </span>
               </div>
             </Link>
-
-            {/* Dua banner kanan */}
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               <PromoCard
@@ -309,9 +398,7 @@ export default function DashboardPembeli() {
           </div>
         </section>
 
-        {/* ==================================================
-            FEATURE SHORTCUT
-        ================================================== */}
+        {/* FEATURE SHORTCUT */}
 
         <section className="mt-5 overflow-hidden rounded-2xl bg-white shadow-[0_2px_12px_rgba(99,39,19,0.04)]">
           <div className="grid grid-cols-2 divide-x divide-y divide-[#632713]/8 md:grid-cols-4 md:divide-y-0">
@@ -345,9 +432,7 @@ export default function DashboardPembeli() {
           </div>
         </section>
 
-        {/* ==================================================
-            GREETING + ORDER
-        ================================================== */}
+        {/* GREETING + ORDER */}
 
         <section className="mt-7 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
           <div className="rounded-2xl bg-[#FDE3CF] p-6 sm:p-8">
@@ -355,9 +440,7 @@ export default function DashboardPembeli() {
               Selamat datang kembali
             </p>
 
-            <h2
-              className={`${H} mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl`}
-            >
+            <h2 className={`${H} mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl`}>
               Halo, Ulya 👋
             </h2>
 
@@ -404,37 +487,58 @@ export default function DashboardPembeli() {
             </div>
 
             <div className="mt-5 space-y-3">
-              {orders.slice(0, 2).map((order) => (
-                <div
-                  key={order.id}
-                  className="flex min-w-0 items-center gap-3 rounded-xl bg-[#F7F4F0] p-3"
-                >
-                  <img
-                    src={order.image}
-                    alt={order.product}
-                    className="h-14 w-14 shrink-0 rounded-xl object-cover"
-                  />
+              {loadingOrders ? (
+                <p className="text-sm text-[#632713]/60">
+                  Memuat pesanan...
+                </p>
+              ) : orderError ? (
+                <p className="text-sm text-red-600">
+                  {orderError}
+                </p>
+              ) : activeOrders.length > 0 ? (
+                activeOrders.slice(0, 2).map((order) => {
+                  const firstItem = order.items?.[0];
 
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold">
-                      {order.product}
-                    </p>
+                  return (
+                    <Link
+                      key={order.id}
+                      href={`/order-success?kode=${encodeURIComponent(order.kode)}`}
+                      className="flex min-w-0 items-center gap-3 rounded-xl bg-[#F7F4F0] p-3 transition hover:bg-[#FDE3CF]"
+                    >
+                      {firstItem?.gambar ? (
+                        <img
+                          src={firstItem.gambar}
+                          alt={firstItem.namaProduk}
+                          className="h-14 w-14 shrink-0 rounded-xl object-cover"
+                        />
+                      ) : (
+                        <div className="h-14 w-14 shrink-0 rounded-xl bg-[#FDE3CF]" />
+                      )}
 
-                    <p className="mt-1 text-xs text-[#632713]/50">
-                      {order.id}
-                    </p>
-                  </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-bold">
+                          {firstItem?.namaProduk || "Pesanan"}
+                        </p>
 
-                  <StatusBadge status={order.status} />
-                </div>
-              ))}
+                        <p className="mt-1 text-xs text-[#632713]/50">
+                          {order.kode}
+                        </p>
+                      </div>
+
+                      <StatusBadge status={order.status} />
+                    </Link>
+                  );
+                })
+              ) : (
+                <p className="text-sm text-[#632713]/60">
+                  Belum ada pesanan yang sedang berjalan.
+                </p>
+              )}
             </div>
           </div>
         </section>
 
-        {/* ==================================================
-            DAERAH
-        ================================================== */}
+        {/* DAERAH */}
 
         <section className="mt-12">
           <MarketplaceHeading
@@ -446,19 +550,13 @@ export default function DashboardPembeli() {
           />
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {regions.map((region, index) => (
-              <RegionCard
-                key={region.name}
-                region={region}
-                featured={index === 0}
-              />
+            {regions.map((region) => (
+              <RegionCard key={region.name} region={region} />
             ))}
           </div>
         </section>
 
-        {/* ==================================================
-            PRODUCT MARKETPLACE
-        ================================================== */}
+        {/* PRODUCT MARKETPLACE */}
 
         <section className="mt-14" id="produk">
           <MarketplaceHeading
@@ -468,8 +566,6 @@ export default function DashboardPembeli() {
             href="/explore"
             linkText="Lihat semua produk"
           />
-
-          {/* FILTER */}
 
           <div className="mt-5 overflow-x-auto pb-1 scrollbar-none">
             <div className="flex w-max gap-2">
@@ -492,7 +588,28 @@ export default function DashboardPembeli() {
             </div>
           </div>
 
-          {filteredProducts.length > 0 ? (
+          {cartMessage && (
+            <p
+              role="status"
+              className={`mt-4 rounded-xl p-3 text-sm ${
+                cartMessageType === "success"
+                  ? "bg-[#E3F5E8] text-[#287A43]"
+                  : "bg-[#FDE8E7] text-[#B42318]"
+              }`}
+            >
+              {cartMessage}
+            </p>
+          )}
+
+          {loadingProducts ? (
+            <p className="mt-6 text-center text-sm">
+              Memuat produk...
+            </p>
+          ) : productError ? (
+            <div className="mt-5 rounded-2xl bg-white p-8 text-center">
+              <p className="text-sm text-red-600">{productError}</p>
+            </div>
+          ) : filteredProducts.length > 0 ? (
             <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
               {filteredProducts.map((product) => (
                 <MarketplaceProduct
@@ -500,7 +617,8 @@ export default function DashboardPembeli() {
                   product={product}
                   favorite={favorites.includes(product.id)}
                   onFavorite={() => toggleFavorite(product.id)}
-                  onAdd={() => setCartCount((value) => value + 1)}
+                  onAdd={() => handleAddToCart(product)}
+                  adding={addingProductId === product.id}
                 />
               ))}
             </div>
@@ -529,9 +647,7 @@ export default function DashboardPembeli() {
           )}
         </section>
 
-        {/* ==================================================
-            PESANAN TERBARU
-        ================================================== */}
+        {/* PESANAN TERBARU */}
 
         <section className="mt-14">
           <MarketplaceHeading
@@ -551,46 +667,77 @@ export default function DashboardPembeli() {
               <span>Status</span>
             </div>
 
-            {orders.map((order) => (
-              <div
-                key={order.id}
-                className="grid gap-3 border-b border-[#632713]/8 p-4 last:border-0 sm:p-5 md:grid-cols-[2fr_1fr_1fr_1fr_auto] md:items-center md:px-6"
-              >
-                <div className="flex items-center gap-3">
-                  <img
-                    src={order.image}
-                    alt={order.product}
-                    className="h-14 w-14 shrink-0 rounded-xl object-cover"
-                  />
+            {loadingOrders ? (
+              <p className="p-6 text-center text-sm text-[#632713]/60">
+                Memuat pesanan...
+              </p>
+            ) : orderError ? (
+              <p className="p-6 text-center text-sm text-red-600">
+                {orderError}
+              </p>
+            ) : orders.length > 0 ? (
+              orders.slice(0, 5).map((order) => {
+                const firstItem = order.items?.[0];
 
-                  <div>
-                    <p className="text-sm font-bold">{order.product}</p>
+                return (
+                  <Link
+                    key={order.id}
+                    href={`/order-success?kode=${encodeURIComponent(order.kode)}`}
+                    className="grid gap-3 border-b border-[#632713]/8 p-4 transition last:border-0 hover:bg-[#FFF8F2] sm:p-5 md:grid-cols-[2fr_1fr_1fr_1fr_auto] md:items-center md:px-6"
+                  >
+                    <div className="flex items-center gap-3">
+                      {firstItem?.gambar ? (
+                        <img
+                          src={firstItem.gambar}
+                          alt={firstItem.namaProduk}
+                          className="h-14 w-14 shrink-0 rounded-xl object-cover"
+                        />
+                      ) : (
+                        <div className="h-14 w-14 shrink-0 rounded-xl bg-[#FDE3CF]" />
+                      )}
 
-                    <p className="mt-1 text-xs text-[#632713]/50 md:hidden">
-                      {order.id}
+                      <div>
+                        <p className="text-sm font-bold">
+                          {firstItem?.namaProduk || "Pesanan"}
+                        </p>
+
+                        {order.items?.length > 1 && (
+                          <p className="mt-1 text-xs text-[#632713]/50">
+                            +{order.items.length - 1} produk lainnya
+                          </p>
+                        )}
+
+                        <p className="mt-1 text-xs text-[#632713]/50 md:hidden">
+                          {order.kode}
+                        </p>
+                      </div>
+                    </div>
+
+                    <p className="hidden text-sm md:block">
+                      {order.kode}
                     </p>
-                  </div>
-                </div>
 
-                <p className="hidden text-sm md:block">{order.id}</p>
+                    <p className="text-xs text-[#632713]/70 sm:text-sm">
+                      {formatTanggal(order.createdAt)}
+                    </p>
 
-                <p className="text-xs text-[#632713]/70 sm:text-sm">
-                  {order.date}
-                </p>
+                    <p className="text-sm font-extrabold">
+                      {rupiah(order.totalHarga)}
+                    </p>
 
-                <p className="text-sm font-extrabold">
-                  {rupiah(order.total)}
-                </p>
-
-                <StatusBadge status={order.status} />
-              </div>
-            ))}
+                    <StatusBadge status={order.status} />
+                  </Link>
+                );
+              })
+            ) : (
+              <p className="p-6 text-center text-sm text-[#632713]/60">
+                Belum ada riwayat pesanan.
+              </p>
+            )}
           </div>
         </section>
 
-        {/* ==================================================
-            JRUEK AI
-        ================================================== */}
+        {/* JRUEK AI */}
 
         <section className="relative mt-14 overflow-hidden rounded-3xl bg-[#632713]">
           <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#EC6426]/30 blur-3xl" />
@@ -607,9 +754,7 @@ export default function DashboardPembeli() {
                 JRUEK AI
               </p>
 
-              <h2
-                className={`${H} mt-2 max-w-2xl text-3xl font-extrabold leading-tight text-[#FDE3CF] sm:text-4xl`}
-              >
+              <h2 className={`${H} mt-2 max-w-2xl text-3xl font-extrabold leading-tight text-[#FDE3CF] sm:text-4xl`}>
                 Bingung mau coba yang mana?
               </h2>
 
@@ -629,9 +774,7 @@ export default function DashboardPembeli() {
           </div>
         </section>
 
-        {/* ==================================================
-            CERITA
-        ================================================== */}
+        {/* CERITA */}
 
         <section className="mt-14 grid overflow-hidden rounded-3xl bg-[#FDE3CF] md:grid-cols-2">
           <div className="relative min-h-[260px] md:min-h-[320px]">
@@ -649,9 +792,7 @@ export default function DashboardPembeli() {
               CERITA NUSANTARA
             </p>
 
-            <h2
-              className={`${H} mt-3 text-3xl font-extrabold leading-tight sm:text-4xl`}
-            >
+            <h2 className={`${H} mt-3 text-3xl font-extrabold leading-tight sm:text-4xl`}>
               Di balik setiap rasa, ada cerita.
             </h2>
 
@@ -671,9 +812,7 @@ export default function DashboardPembeli() {
           </div>
         </section>
 
-        {/* ==================================================
-            FOOTER
-        ================================================== */}
+        {/* FOOTER */}
 
         <footer className="mt-14 border-t border-[#632713]/10 py-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
@@ -686,7 +825,6 @@ export default function DashboardPembeli() {
 
               <div>
                 <p className={`${H} text-base font-extrabold`}>JRUEK</p>
-
                 <p className="text-xs text-[#632713]/55">
                   Kenali rasa, kenali ceritanya.
                 </p>
@@ -697,15 +835,12 @@ export default function DashboardPembeli() {
               <Link href="/tentang" className="hover:text-[#EC6426]">
                 Tentang
               </Link>
-
               <Link href="/bantuan" className="hover:text-[#EC6426]">
                 Bantuan
               </Link>
-
               <Link href="/cerita" className="hover:text-[#EC6426]">
                 Cerita
               </Link>
-
               <Link href="/" className="hover:text-[#EC6426]">
                 Beranda
               </Link>
@@ -724,13 +859,10 @@ export default function DashboardPembeli() {
 function MarketplaceHeader({ search, setSearch, cartCount }) {
   return (
     <>
-      {/* TOP BAR */}
-
       <div className="hidden bg-[#632713] text-[#FDE3CF] md:block">
         <div className="mx-auto flex h-9 max-w-[1400px] items-center justify-between px-5 text-xs sm:px-8 lg:px-10">
           <div className="flex items-center gap-5">
             <span>Fermentasi Nusantara</span>
-
             <span className="h-3 w-px bg-[#FDE3CF]/20" />
 
             <Link href="/cerita" className="hover:text-[#F8A91F]">
@@ -744,7 +876,6 @@ function MarketplaceHeader({ search, setSearch, cartCount }) {
 
           <div className="flex items-center gap-5">
             <span>Butuh bantuan?</span>
-
             <Link href="/bantuan" className="hover:text-[#F8A91F]">
               Pusat Bantuan
             </Link>
@@ -752,12 +883,8 @@ function MarketplaceHeader({ search, setSearch, cartCount }) {
         </div>
       </div>
 
-      {/* MAIN HEADER */}
-
       <header className="sticky top-0 z-50 border-b border-[#632713]/8 bg-[#FFF8F2]/95 shadow-sm backdrop-blur-xl">
         <div className="mx-auto flex h-[70px] max-w-[1400px] items-center gap-3 px-4 sm:h-[76px] sm:gap-5 sm:px-8 lg:px-10">
-          {/* LOGO */}
-
           <Link href="/" className="flex shrink-0 items-center">
             <img
               src="/logo.png"
@@ -776,12 +903,9 @@ function MarketplaceHeader({ search, setSearch, cartCount }) {
             </div>
           </Link>
 
-          {/* SEARCH */}
-            <div className="relative min-w-0 flex-1">
-                <SearchProduct />
-            </div>
-
-          {/* ACTIONS */}
+          <div className="relative min-w-0 flex-1">
+            <SearchProduct />
+          </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
@@ -791,6 +915,17 @@ function MarketplaceHeader({ search, setSearch, cartCount }) {
             >
               <IconBell className="h-5 w-5" />
             </Link>
+
+
+            <Link
+              href="/pesanan"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#632713] ring-1 ring-[#632713]/10 transition hover:bg-[#FDE3CF] sm:h-11 sm:w-11"
+              aria-label="Pesanan Saya"
+              title="Pesanan Saya"
+            >
+              <IconReceipt className="h-5 w-5" />
+            </Link>
+
 
             <Link
               href="/cart"
@@ -873,7 +1008,6 @@ function Shortcut({ icon, title, text, href }) {
 
       <div className="hidden sm:block">
         <p className="text-sm font-bold">{title}</p>
-
         <p className="mt-0.5 text-xs text-[#632713]/50">{text}</p>
       </div>
     </Link>
@@ -903,9 +1037,7 @@ function RegionCard({ region }) {
           {region.count}
         </span>
 
-        <h3
-          className={`${H} mt-3 text-2xl font-extrabold text-[#FDE3CF]`}
-        >
+        <h3 className={`${H} mt-3 text-2xl font-extrabold text-[#FDE3CF]`}>
           {region.name}
         </h3>
 
@@ -930,13 +1062,14 @@ function MarketplaceProduct({
   favorite,
   onFavorite,
   onAdd,
+  adding,
 }) {
   return (
     <article className="group min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(99,39,19,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(99,39,19,0.12)]">
       <div className="relative aspect-square overflow-hidden bg-[#FDE3CF]">
         <Link href={`/explore/${product.id}`} className="block h-full">
           <img
-            src={product.image}
+            src={product.image || "/foods/hero-bg.jpg"}
             alt={product.name}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
@@ -970,22 +1103,28 @@ function MarketplaceProduct({
         </p>
 
         <Link href={`/explore/${product.id}`}>
-          <h3
-            className={`${H} mt-1 truncate text-sm font-bold transition hover:text-[#EC6426] sm:text-base`}
-          >
+          <h3 className={`${H} mt-1 truncate text-sm font-bold transition hover:text-[#EC6426] sm:text-base`}>
             {product.name}
           </h3>
         </Link>
 
-        <div className="mt-2 flex min-w-0 items-center gap-1 text-[10px] text-[#632713]/60 sm:text-xs">
-          <span className="font-bold text-[#632713]">
-            ★ {product.rating}
-          </span>
+        {(product.rating != null || product.sold != null) && (
+          <div className="mt-2 flex min-w-0 items-center gap-1 text-[10px] text-[#632713]/60 sm:text-xs">
+            {product.rating != null && (
+              <span className="font-bold text-[#632713]">
+                ★ {product.rating}
+              </span>
+            )}
 
-          <span>•</span>
+            {product.rating != null && product.sold != null && (
+              <span>•</span>
+            )}
 
-          <span className="truncate">{product.sold} terjual</span>
-        </div>
+            {product.sold != null && (
+              <span>{product.sold} terjual</span>
+            )}
+          </div>
+        )}
 
         <div className="mt-3 flex items-center justify-between gap-2">
           <p className="truncate text-sm font-extrabold text-[#632713] sm:text-lg">
@@ -995,10 +1134,16 @@ function MarketplaceProduct({
           <button
             type="button"
             onClick={onAdd}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FDE3CF] text-[#632713] transition hover:bg-[#EC6426] hover:text-white sm:h-9 sm:w-9"
+            disabled={adding}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FDE3CF] text-[#632713] transition hover:bg-[#EC6426] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:h-9 sm:w-9"
             aria-label={`Tambah ${product.name}`}
+            title={adding ? "Menambahkan..." : "Tambah ke keranjang"}
           >
-            <IconPlus className="h-4 w-4" />
+            {adding ? (
+              <span className="text-xs font-bold">...</span>
+            ) : (
+              <IconPlus className="h-4 w-4" />
+            )}
           </button>
         </div>
       </div>
@@ -1024,9 +1169,7 @@ function MarketplaceHeading({
           {eyebrow}
         </p>
 
-        <h2
-          className={`${H} mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl`}
-        >
+        <h2 className={`${H} mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl`}>
           {title}
         </h2>
 
@@ -1049,20 +1192,43 @@ function MarketplaceHeading({
 }
 
 /* ==========================================================
-   STATUS
+   STATUS PESANAN
 ========================================================== */
 
 function StatusBadge({ status }) {
-  const style =
-    status === "Diproses"
-      ? "bg-[#FFF0CF] text-[#9A6200]"
-      : "bg-[#E5F0FF] text-[#386AA5]";
+  const statusInfo = {
+    MENUNGGU: {
+      label: "Menunggu",
+      style: "bg-[#FFF0CF] text-[#9A6200]",
+    },
+    DIPROSES: {
+      label: "Diproses",
+      style: "bg-[#FFF0CF] text-[#9A6200]",
+    },
+    DIKIRIM: {
+      label: "Dikirim",
+      style: "bg-[#E5F0FF] text-[#386AA5]",
+    },
+    SELESAI: {
+      label: "Selesai",
+      style: "bg-[#E3F5E8] text-[#287A43]",
+    },
+    DIBATALKAN: {
+      label: "Dibatalkan",
+      style: "bg-[#FDE8E7] text-[#B42318]",
+    },
+  };
+
+  const current = statusInfo[status] || {
+    label: status || "Tidak diketahui",
+    style: "bg-gray-100 text-gray-600",
+  };
 
   return (
     <span
-      className={`w-fit rounded-full px-3 py-1 text-[10px] font-bold ${style}`}
+      className={`w-fit shrink-0 rounded-full px-3 py-1 text-[10px] font-bold ${current.style}`}
     >
-      {status}
+      {current.label}
     </span>
   );
 }
@@ -1133,11 +1299,17 @@ const IconBag = ({ className }) => (
   </Svg>
 );
 
+
+const IconReceipt = ({ className }) => (
+  <Svg className={className}>
+    <path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Z" />
+    <path d="M9 8h6M9 12h6M9 16h3" />
+  </Svg>
+);
+
+
 const IconHeart = ({ className, filled = false }) => (
-  <Svg
-    className={className}
-    fill={filled ? "currentColor" : "none"}
-  >
+  <Svg className={className} fill={filled ? "currentColor" : "none"}>
     <path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z" />
   </Svg>
 );

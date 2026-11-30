@@ -90,6 +90,8 @@ function ProductDetail({ product }) {
   const [jumlah, setJumlah] = useState(1);
   const [isFavorite, setIsFavorite] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
+  const [addingToCart, setAddingToCart] = useState(false);
+  const [cartError, setCartError] = useState("");
 
   function tambahJumlah() {
     setJumlah((prev) => prev + 1);
@@ -99,55 +101,38 @@ function ProductDetail({ product }) {
     setJumlah((prev) => Math.max(1, prev - 1));
   }
 
-  function tambahKeKeranjang() {
+  // Mengirim produk ke API agar disimpan di database Neon.
+  async function tambahKeKeranjang() {
     try {
-      const cart = JSON.parse(
-        localStorage.getItem("jruek-cart") || "[]"
-      );
+      setAddingToCart(true);
+      setCartError("");
+      setAddedToCart(false);
 
-      const existingProduct = cart.find(
-        (item) => item.id === product.id
-      );
+      const response = await fetch("/api/cart/items", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          productId: product.id,
+          quantity: jumlah,
+        }),
+      });
 
-      let updatedCart;
+      const data = await response.json();
 
-      if (existingProduct) {
-        updatedCart = cart.map((item) =>
-          item.id === product.id
-            ? {
-                ...item,
-                quantity: item.quantity + jumlah,
-              }
-            : item
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Gagal menambahkan produk ke keranjang."
         );
-      } else {
-        updatedCart = [
-          ...cart,
-          {
-            id: product.id,
-            nama: product.nama,
-            harga: product.harga,
-            gambar: product.gambar,
-            quantity: jumlah,
-          },
-        ];
       }
 
-      localStorage.setItem(
-        "jruek-cart",
-        JSON.stringify(updatedCart)
-      );
-
       setAddedToCart(true);
-
-      setTimeout(() => {
-        setAddedToCart(false);
-      }, 2000);
     } catch (error) {
-      console.error(
-        "Gagal menambahkan produk ke keranjang:",
-        error
-      );
+      console.error("Gagal menambahkan produk ke keranjang:", error);
+      setCartError(error.message || "Terjadi kesalahan.");
+    } finally {
+      setAddingToCart(false);
     }
   }
 
@@ -201,7 +186,7 @@ function ProductDetail({ product }) {
             </h1>
 
             <p className="mt-5 text-3xl font-bold text-jruek-orange">
-              Rp {product.harga.toLocaleString("id-ID")}
+              Rp {Number(product.harga).toLocaleString("id-ID")}
             </p>
 
             <p className="mt-5 leading-7 text-jruek-brown/75">
@@ -250,14 +235,33 @@ function ProductDetail({ product }) {
               </div>
             </div>
 
+            {cartError && (
+              <p className="mt-4 text-sm text-red-600">
+                {cartError}
+              </p>
+            )}
+
+            {addedToCart && (
+              <p className="mt-4 text-sm font-semibold text-green-700">
+                ✓ Produk berhasil ditambahkan ke keranjang!
+                {" "}
+                <Link href="/cart" className="underline">
+                  Lihat Keranjang
+                </Link>
+              </p>
+            )}
+
             <button
               type="button"
               onClick={tambahKeKeranjang}
-              className="mt-6 rounded-full bg-jruek-orange px-7 py-4 font-bold text-white transition hover:opacity-90"
+              disabled={addingToCart}
+              className="mt-6 rounded-full bg-jruek-orange px-7 py-4 font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {addedToCart
-                ? "✓ Berhasil ditambahkan"
-                : "Tambah ke Keranjang"}
+              {addingToCart
+                ? "Menambahkan..."
+                : addedToCart
+                  ? "✓ Berhasil ditambahkan"
+                  : "Tambah ke Keranjang"}
             </button>
           </div>
         </div>
@@ -297,7 +301,7 @@ function ProductDetail({ product }) {
 
           <InfoCard
             title="Harga"
-            value={`Rp ${product.harga.toLocaleString("id-ID")}`}
+            value={`Rp ${Number(product.harga).toLocaleString("id-ID")}`}
           />
         </div>
       </section>

@@ -83,13 +83,14 @@ export default async function DashboardPenjual() {
               Produk
             </span>
 
-            <span className="flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-[#632713]/40">
+            <Link
+              href="/dashboard/penjual/pesanan"
+              className="rounded-full px-5 py-2 text-sm font-semibold text-[#632713] transition hover:bg-[#FDE3CF]"
+            >
               Pesanan
-              <span className="rounded-full bg-[#FDE3CF] px-2 py-0.5 text-[9px] font-bold text-[#EC6426]">
-                Segera
-              </span>
-            </span>
+            </Link>
 
+            
             <span className="flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-[#632713]/40">
               Profil
               <span className="rounded-full bg-[#FDE3CF] px-2 py-0.5 text-[9px] font-bold text-[#EC6426]">
