@@ -40,7 +40,7 @@ export default function TentangPage() {
             Tentang Jruek
           </p>
 
-          <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">
+          <h1 className="font-heading mt-3 text-4xl font-extrabold sm:text-5xl">
             Cita rasa fermentasi Nusantara, dalam satu tempat
           </h1>
 
@@ -54,7 +54,7 @@ export default function TentangPage() {
 
         {/* Nilai */}
         <section className="mt-14">
-          <h2 className="text-2xl font-bold">Yang kami percaya</h2>
+          <h2 className="font-heading text-2xl font-bold">Yang kami percaya</h2>
 
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {NILAI.map((item) => (
@@ -62,7 +62,7 @@ export default function TentangPage() {
                 key={item.judul}
                 className="rounded-2xl border border-[#F1D8C8] bg-white p-6 shadow-sm"
               >
-                <h3 className="font-bold">{item.judul}</h3>
+                <h3 className="font-heading font-bold">{item.judul}</h3>
                 <p className="mt-3 text-sm leading-6 text-[#8A6859]">
                   {item.isi}
                 </p>
@@ -74,7 +74,7 @@ export default function TentangPage() {
         
         {/* Ajakan */}
         <section className="mt-14 rounded-3xl bg-[#EC6426] px-6 py-10 text-center text-white">
-          <h2 className="text-2xl font-bold">Siap mencicipi?</h2>
+          <h2 className="font-heading text-2xl font-bold">Siap mencicipi?</h2>
           <p className="mt-2 text-sm text-white/90">
             Jelajahi produk fermentasi dari berbagai daerah.
           </p>

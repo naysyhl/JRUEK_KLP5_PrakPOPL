@@ -82,7 +82,7 @@ export default function BantuanPage() {
             Pusat Bantuan
           </p>
 
-          <h1 className="mt-3 text-4xl font-extrabold">Ada yang bisa kami bantu?</h1>
+          <h1 className="font-heading mt-3 text-4xl font-extrabold">Ada yang bisa kami bantu?</h1>
 
           <p className="mt-4 leading-7 text-[#8A6859]">
             Panduan singkat berbelanja di Jruek dan jawaban atas pertanyaan yang
@@ -92,7 +92,7 @@ export default function BantuanPage() {
 
         {/* Langkah belanja */}
         <section className="mt-12">
-          <h2 className="text-2xl font-bold">Cara berbelanja</h2>
+          <h2 className="font-heading text-2xl font-bold">Cara berbelanja</h2>
 
           <ol className="mt-6 space-y-4">
             {LANGKAH.map((langkah, index) => (
@@ -105,7 +105,7 @@ export default function BantuanPage() {
                 </span>
 
                 <div>
-                  <h3 className="font-bold">{langkah.judul}</h3>
+                  <h3 className="font-heading font-bold">{langkah.judul}</h3>
                   <p className="mt-1 text-sm leading-6 text-[#8A6859]">
                     {langkah.isi}
                   </p>
@@ -117,7 +117,7 @@ export default function BantuanPage() {
 
         {/* FAQ */}
         <section className="mt-14">
-          <h2 className="text-2xl font-bold">Pertanyaan umum</h2>
+          <h2 className="font-heading text-2xl font-bold">Pertanyaan umum</h2>
 
           <div className="mt-6 space-y-3">
             {FAQ.map((item) => (

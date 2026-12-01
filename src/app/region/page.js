@@ -82,7 +82,7 @@ export default async function RegionPage() {
             Jelajah Daerah
           </p>
 
-          <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">
+          <h1 className="font-heading mt-3 text-4xl font-extrabold sm:text-5xl">
             Temukan rasa dari daerahnya
           </h1>
 
@@ -126,7 +126,7 @@ export default async function RegionPage() {
             >
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <h2 className="text-2xl font-bold">{region.nama}</h2>
+                  <h2 className="font-heading text-2xl font-bold">{region.nama}</h2>
                   <p className="mt-1 text-sm text-[#8A6859]">
                     {region.deskripsi}
                   </p>
@@ -176,7 +176,7 @@ export default async function RegionPage() {
                           {product.kategori} · {product.daerah}
                         </p>
 
-                        <h3 className="mt-1 font-bold transition group-hover:text-[#EC6426]">
+                        <h3 className="font-heading mt-1 font-bold transition group-hover:text-[#EC6426]">
                           {product.nama}
                         </h3>
 

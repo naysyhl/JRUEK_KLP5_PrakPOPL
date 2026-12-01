@@ -57,7 +57,7 @@ export default async function ProfilePage() {
           ← Kembali ke Dashboard
         </Link>
 
-        <h1 className="mt-6 text-3xl font-bold">Profil Saya</h1>
+        <h1 className="font-heading mt-6 text-3xl font-bold">Profil Saya</h1>
 
         {/* Kartu identitas */}
         <section className="mt-6 rounded-3xl border border-[#F1D8C8] bg-white p-6 shadow-sm sm:p-8">
@@ -67,7 +67,7 @@ export default async function ProfilePage() {
             </div>
 
             <div className="min-w-0">
-              <h2 className="truncate text-xl font-bold">{user.nama}</h2>
+              <h2 className="font-heading truncate text-xl font-bold">{user.nama}</h2>
 
               <span className="mt-1 inline-block rounded-full bg-[#FDE3CF] px-3 py-1 text-xs font-bold text-[#EC6426]">
                 Pembeli

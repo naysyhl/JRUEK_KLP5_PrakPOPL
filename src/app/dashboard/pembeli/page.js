@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import SearchProduct from "@/components/SearchProduct";
@@ -385,12 +386,14 @@ export default function DashboardPembeli() {
               href="/explore"
               className="group relative min-h-[330px] overflow-hidden rounded-2xl bg-[#632713] sm:min-h-[360px]"
             >
-              <img
+              <Image
                 src="/foods/hero-bg.jpg"
                 alt="Jelajah makanan fermentasi Nusantara"
-                className="absolute inset-0 h-full w-full object-cover opacity-55 transition duration-700 group-hover:scale-105"
+                fill
+                priority
+                sizes="(min-width: 1024px) 66vw, 100vw"
+                className="object-cover opacity-55 transition duration-700 group-hover:scale-105"
               />
-
               <div className="absolute inset-0 bg-gradient-to-r from-[#632713] via-[#632713]/75 to-transparent" />
 
               <div className="relative z-10 flex min-h-[330px] max-w-[650px] flex-col justify-center p-6 sm:min-h-[360px] sm:p-10 lg:p-12">
@@ -475,7 +478,7 @@ export default function DashboardPembeli() {
             </p>
 
             <h2 className={`${H} mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl`}>
-              Halo, Ulya 👋
+                          Halo, {namaPengguna ? namaPengguna.split(" ")[0] : "teman Jruek"} 👋
             </h2>
 
             <p className="mt-3 max-w-lg text-sm leading-6 text-[#632713]/70">
@@ -1116,11 +1119,17 @@ function MarketplaceProduct({
     <article className="group min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(99,39,19,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(99,39,19,0.12)]">
       <div className="relative aspect-square overflow-hidden bg-[#FDE3CF]">
         <Link href={`/explore/${product.id}`} className="block h-full">
-          <img
-            src={product.image || "/foods/hero-bg.jpg"}
-            alt={product.name}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          />
+          {product.image ? (
+            <img
+              src={product.image}
+              alt={product.name}
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-[#FDE3CF] text-4xl font-extrabold text-[#EC6426]/60">
+              {product.name.charAt(0)}
+            </div>
+          )}
         </Link>
 
         <span className="absolute left-2 top-2 max-w-[70%] truncate rounded-md bg-[#EC6426] px-2 py-1 text-[9px] font-bold text-white shadow-sm sm:left-3 sm:top-3 sm:px-2.5 sm:py-1">

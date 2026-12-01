@@ -64,7 +64,7 @@ export default function ProductDetailPage() {
     return (
       <main className="min-h-screen bg-jruek-cream px-6 py-20">
         <div className="mx-auto max-w-4xl text-center">
-          <h1 className="font-serif text-4xl font-bold text-jruek-brown">
+          <h1 className="font-heading text-4xl font-bold text-jruek-brown">
             Produk tidak ditemukan
           </h1>
 
@@ -183,7 +183,7 @@ function ProductDetail({ product }) {
               </span>
             </div>
 
-            <h1 className="font-serif text-5xl font-bold text-jruek-brown">
+            <h1 className="font-heading text-5xl font-bold text-jruek-brown">
               {product.nama}
             </h1>
 
@@ -284,7 +284,7 @@ function ProductDetail({ product }) {
               Cerita Produk
             </p>
 
-            <h2 className="mt-3 font-serif text-4xl font-bold text-jruek-brown">
+            <h2 className="mt-3 font-heading text-4xl font-bold text-jruek-brown">
               Cerita di balik {product.nama}
             </h2>
 

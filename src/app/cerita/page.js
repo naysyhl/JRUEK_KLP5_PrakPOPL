@@ -51,7 +51,7 @@ export default function CeritaPage() {
             Cerita Jruek
           </p>
 
-          <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">
+          <h1 className="font-heading mt-3 text-4xl font-extrabold sm:text-5xl">
             Rasa yang tumbuh bersama waktu
           </h1>
 
@@ -65,7 +65,7 @@ export default function CeritaPage() {
 
         {/* Apa itu fermentasi */}
         <section className="mt-12 rounded-3xl border border-[#F1D8C8] bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-bold">Apa itu fermentasi?</h2>
+          <h2 className="font-heading text-2xl font-bold">Apa itu fermentasi?</h2>
 
           <p className="mt-3 leading-7 text-[#8A6859]">
             Fermentasi adalah proses alami ketika mikroorganisme mengurai
@@ -78,7 +78,7 @@ export default function CeritaPage() {
 
         {/* Kisah per produk */}
         <section className="mt-14">
-          <h2 className="text-2xl font-bold">Kisah dari berbagai daerah</h2>
+          <h2 className="font-heading text-2xl font-bold">Kisah dari berbagai daerah</h2>
 
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {CERITA.map((item) => (
@@ -101,7 +101,7 @@ export default function CeritaPage() {
                     {item.daerah}
                   </p>
 
-                  <h3 className="mt-2 text-xl font-bold">{item.nama}</h3>
+                  <h3 className="font-heading mt-2 text-xl font-bold">{item.nama}</h3>
 
                   <p className="mt-3 text-sm leading-6 text-[#8A6859]">
                     {item.isi}
@@ -114,7 +114,7 @@ export default function CeritaPage() {
 
         {/* Mengapa dilestarikan */}
         <section className="mt-14 max-w-3xl">
-          <h2 className="text-2xl font-bold">Mengapa perlu dilestarikan?</h2>
+          <h2 className="font-heading text-2xl font-bold">Mengapa perlu dilestarikan?</h2>
 
           <p className="mt-3 leading-7 text-[#8A6859]">
             Banyak makanan fermentasi dibuat secara turun-temurun oleh
@@ -126,7 +126,7 @@ export default function CeritaPage() {
 
         {/* Ajakan */}
         <section className="mt-14 rounded-3xl bg-[#EC6426] px-6 py-10 text-center text-white">
-          <h2 className="text-2xl font-bold">Kenali lebih banyak daerah</h2>
+          <h2 className="font-heading text-2xl font-bold">Kenali lebih banyak daerah</h2>
           <p className="mt-2 text-sm text-white/90">
             Temukan produk fermentasi sesuai daerah asalnya.
           </p>
