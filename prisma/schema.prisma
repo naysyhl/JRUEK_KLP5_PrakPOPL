@@ -36,6 +36,7 @@ model User {
   products  Product[]
   cart      Cart?
   orders    Order[]
+  favorites Favorite[]
 }
 
 model Product {
@@ -54,6 +55,7 @@ model Product {
 
   cartItems        CartItem[]
   orderItems       OrderItem[]
+  favorites        Favorite[]
 }
 
 model Cart {
@@ -112,4 +114,17 @@ model OrderItem {
 
   order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+}
+
+model Favorite {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId Int
+
+  @@unique([userId, productId])
 }

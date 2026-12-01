@@ -284,6 +284,19 @@ export default function DashboardPembeli() {
   };
 
   /* ========================================================
+     PILIH KATEGORI DARI BAR ATAS (LANGSUNG SCROLL KE PRODUK)
+  ======================================================== */
+
+  const pilihKategori = (nama) => {
+    setActiveCategory(nama);
+
+    document.getElementById("produk")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  /* ========================================================
      TAMBAH PRODUK KE KERANJANG DATABASE
   ======================================================== */
 
@@ -363,7 +376,7 @@ export default function DashboardPembeli() {
             <button
               key={category.name}
               type="button"
-              onClick={() => setActiveCategory(category.name)}
+              onClick={() => pilihKategori(category.name)}
               className={`group flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition sm:px-5 ${
                 activeCategory === category.name
                   ? "bg-[#632713] text-[#FDE3CF] shadow-sm"
@@ -588,7 +601,7 @@ export default function DashboardPembeli() {
 
         {/* PRODUCT MARKETPLACE */}
 
-        <section className="mt-14" id="produk">
+        <section className="mt-14 scroll-mt-28" id="produk">
           <MarketplaceHeading
             eyebrow="UNTUKMU"
             title="Mungkin kamu akan suka"
