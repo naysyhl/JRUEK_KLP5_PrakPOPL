@@ -80,6 +80,8 @@ export async function PATCH(request, { params }) {
           id: true,
           orderId: true,
           status: true,
+          productId: true,
+          quantity: true,
         },
       });
 
@@ -91,6 +93,14 @@ export async function PATCH(request, { params }) {
 
       if (!statusBerikutnya.includes(statusBaru)) {
         return { error: "INVALID_STATUS" };
+      }
+
+      // Kembalikan stok kalau produk pesanan dibatalkan.
+      if (statusBaru === "DIBATALKAN" && item.productId) {
+        await tx.product.update({
+          where: { id: item.productId },
+          data: { stok: { increment: item.quantity } },
+        });
       }
 
       // Perbarui status produk pesanan saja.
