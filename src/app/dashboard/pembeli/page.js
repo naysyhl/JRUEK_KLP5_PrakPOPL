@@ -436,21 +436,13 @@ export default function DashboardPembeli() {
         </section>
 
         {/* FEATURE SHORTCUT */}
-
         <section className="mt-5 overflow-hidden rounded-2xl bg-white shadow-[0_2px_12px_rgba(99,39,19,0.04)]">
-          <div className="grid grid-cols-2 divide-x divide-y divide-[#632713]/8 md:grid-cols-4 md:divide-y-0">
+          <div className="grid grid-cols-3 divide-x divide-[#632713]/8">
             <Shortcut
               icon={<IconTruck className="h-6 w-6" />}
               title="Pesanan mudah"
               text="Pantau pesananmu"
               href="/pesanan"
-            />
-
-            <Shortcut
-              icon={<IconSpark className="h-6 w-6" />}
-              title="Jruek AI"
-              text="Cari sesuai selera"
-              href="/ai"
             />
 
             <Shortcut
@@ -492,13 +484,6 @@ export default function DashboardPembeli() {
                 className="rounded-full bg-[#632713] px-5 py-3 text-sm font-bold text-[#FDE3CF] transition hover:bg-[#EC6426]"
               >
                 Explore produk
-              </Link>
-
-              <Link
-                href="/ai"
-                className="rounded-full bg-white px-5 py-3 text-sm font-bold text-[#632713] ring-1 ring-[#632713]/10 transition hover:bg-[#F8A91F]"
-              >
-                Coba Jruek AI
               </Link>
             </div>
           </div>
@@ -781,45 +766,6 @@ export default function DashboardPembeli() {
             )}
           </div>
         </section>
-
-        {/* JRUEK AI */}
-
-        <section className="relative mt-14 overflow-hidden rounded-3xl bg-[#632713]">
-          <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#EC6426]/30 blur-3xl" />
-
-          <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-[#F8A91F]/20 blur-3xl" />
-
-          <div className="relative grid gap-8 p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F8A91F] text-[#632713]">
-                <IconSpark className="h-5 w-5" />
-              </div>
-
-              <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-[#F8A91F]">
-                JRUEK AI
-              </p>
-
-              <h2 className={`${H} mt-2 max-w-2xl text-3xl font-extrabold leading-tight text-[#FDE3CF] sm:text-4xl`}>
-                Bingung mau coba yang mana?
-              </h2>
-
-              <p className="mt-3 max-w-xl text-sm leading-6 text-[#FDE3CF]/70">
-                Ceritakan seleramu. Jruek AI akan membantu menemukan makanan
-                fermentasi yang paling cocok untukmu.
-              </p>
-            </div>
-
-            <Link
-              href="/ai"
-              className="flex h-fit w-full items-center justify-center gap-2 rounded-full bg-[#EC6426] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#F8A91F] hover:text-[#632713] sm:w-fit"
-            >
-              Mulai rekomendasi
-              <IconArrow className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
-
-        {/* CERITA */}
 
         <section className="mt-14 grid overflow-hidden rounded-3xl bg-[#FDE3CF] md:grid-cols-2">
           <div className="relative min-h-[260px] md:min-h-[320px]">
@@ -1399,12 +1345,6 @@ const IconArrow = ({ className }) => (
   <Svg className={className}>
     <path d="M5 12h14" />
     <path d="m13 6 6 6-6 6" />
-  </Svg>
-);
-
-const IconSpark = ({ className }) => (
-  <Svg className={className} fill="currentColor">
-    <path d="M12 2.5 14 9l6.5 2L14 13l-2 6.5L10 13l-6.5-2L10 9l2-6.5Z" />
   </Svg>
 );
 
