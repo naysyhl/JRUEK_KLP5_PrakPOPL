@@ -814,9 +814,12 @@ export default function Home() {
                     {p.description}
                   </p>
 
-                  <button className="mt-5 text-sm font-semibold text-jruek-orange transition hover:text-jruek-brown">
+                  <Link
+                    href="/login"
+                    className="mt-5 inline-block text-sm font-semibold text-jruek-orange transition hover:text-jruek-brown"
+                  >
                     Lihat detail
-                  </button>
+                  </Link>
                 </div>
 
               </article>
