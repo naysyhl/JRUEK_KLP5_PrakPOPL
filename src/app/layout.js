@@ -1,5 +1,6 @@
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
+import JruekAI from "@/components/JruekAI";
 
 const display = Bricolage_Grotesque({
   variable: "--font-display",
@@ -30,7 +31,10 @@ export default function RootLayout({ children }) {
       lang="id"
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <JruekAI />
+      </body>
     </html>
   );
 }
