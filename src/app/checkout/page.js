@@ -87,14 +87,14 @@ export default function CheckoutPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#FFF9F3] p-8 text-center text-[#632713]">
+      <main className="min-h-screen bg-[#F7F4F0] p-8 text-center text-[#632713]">
         Memuat keranjang...
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#FFF9F3] px-4 py-10 text-[#632713]">
+    <main className="min-h-screen bg-[#F7F4F0] px-4 py-10 text-[#632713]">
       <div className="mx-auto max-w-5xl">
         <Link
           href="/cart"

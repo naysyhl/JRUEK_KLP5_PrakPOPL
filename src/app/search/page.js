@@ -2,6 +2,8 @@
 "use client";
 
 import Link from "next/link";
+import BackLink from "@/components/BackLink";
+import HomeLink from "@/components/HomeLink";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 
@@ -62,7 +64,7 @@ function SearchContent() {
       {/* HEADER */}
       <header className="border-b border-[#632713]/10 bg-[#FFF8F2]">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-5 sm:px-8 lg:px-10">
-          <Link href="/" className="flex items-center gap-3">
+          <HomeLink className="flex items-center gap-3">
             <img
               src="/logo.png"
               alt="JRUEK"
@@ -76,7 +78,7 @@ function SearchContent() {
                 Fermentasi Nusantara
               </p>
             </div>
-          </Link>
+          </HomeLink>
 
           <Link
             href="/explore"
@@ -89,6 +91,13 @@ function SearchContent() {
 
       {/* CONTENT */}
       <section className="mx-auto max-w-[1400px] px-4 py-10 sm:px-8 lg:px-10">
+        <BackLink
+          fallback="/explore"
+          className="mb-6 text-sm font-semibold text-[#EC6426] hover:underline"
+        >
+          ← Kembali
+        </BackLink>
+
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#EC6426]">
             PENCARIAN

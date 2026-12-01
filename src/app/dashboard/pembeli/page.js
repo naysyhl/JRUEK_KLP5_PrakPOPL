@@ -886,9 +886,13 @@ export default function DashboardPembeli() {
               <Link href="/cerita" className="hover:text-[#EC6426]">
                 Cerita
               </Link>
-              <Link href="/" className="hover:text-[#EC6426]">
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="cursor-pointer hover:text-[#EC6426]"
+              >
                 Beranda
-              </Link>
+              </button>
             </div>
           </div>
         </footer>
@@ -925,9 +929,8 @@ function MarketplaceHeader({ search, setSearch, cartCount, namaPengguna }) {
           </div>
 
           <div className="flex items-center gap-5">
-            <span>Butuh bantuan?</span>
             <Link href="/bantuan" className="hover:text-[#F8A91F]">
-              Pusat Bantuan
+              Butuh bantuan? <span className="font-semibold">Pusat Bantuan</span>
             </Link>
           </div>
         </div>
@@ -935,7 +938,7 @@ function MarketplaceHeader({ search, setSearch, cartCount, namaPengguna }) {
 
       <header className="sticky top-0 z-50 border-b border-[#632713]/8 bg-[#FFF8F2]/95 shadow-sm backdrop-blur-xl">
         <div className="mx-auto flex h-[70px] max-w-[1400px] items-center gap-3 px-4 sm:h-[76px] sm:gap-5 sm:px-8 lg:px-10">
-          <Link href="/" className="flex shrink-0 items-center">
+           <Link href="/dashboard/pembeli" className="flex shrink-0 items-center"></Link>         <Link href="/" className="flex shrink-0 items-center">
             <img
               src="/logo.png"
               alt="JRUEK"

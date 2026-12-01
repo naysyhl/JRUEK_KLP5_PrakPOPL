@@ -48,7 +48,9 @@ export default async function ProfilePage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#FFF9F3] px-5 py-12 text-[#632713]">
+    <main className="min-h-screen bg-[#F7F4F0] px-5 py-12 text-[#632713]">
+      <div className="pembatas-anyaman -mx-5 -mt-12 mb-10" aria-hidden="true" />
+
       <div className="mx-auto max-w-2xl">
         <Link
           href="/dashboard/pembeli"
@@ -113,14 +115,14 @@ export default async function ProfilePage() {
 
           <Link
             href="/cart"
-            className="rounded-xl border border-[#E8D7CC] bg-white px-5 py-3 text-center font-semibold transition hover:bg-[#FFF9F3]"
+            className="rounded-xl border border-[#E8D7CC] bg-white px-5 py-3 text-center font-semibold transition hover:bg-[#F7F4F0]"
           >
             Keranjang
           </Link>
 
           <Link
             href="/bantuan"
-            className="rounded-xl border border-[#E8D7CC] bg-white px-5 py-3 text-center font-semibold transition hover:bg-[#FFF9F3]"
+            className="rounded-xl border border-[#E8D7CC] bg-white px-5 py-3 text-center font-semibold transition hover:bg-[#F7F4F0]"
           >
             Bantuan
           </Link>

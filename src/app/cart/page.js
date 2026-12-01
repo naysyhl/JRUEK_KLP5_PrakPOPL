@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import BackLink from "@/components/BackLink";
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 
@@ -156,21 +157,21 @@ export default function CartPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#FFF9F4] px-6 py-16 text-center">
+      <main className="min-h-screen bg-[#F7F4F0] px-6 py-16 text-center">
         <p className="text-[#632713]">Memuat keranjang...</p>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#FFF9F4] px-5 py-12 text-[#632713]">
+    <main className="min-h-screen bg-[#F7F4F0] px-5 py-12 text-[#632713]">
       <div className="mx-auto max-w-6xl">
-        <Link
-          href="/"
+        <BackLink
+          fallback="/dashboard/pembeli"
           className="text-sm font-medium text-[#EC6426] hover:underline"
         >
-          ← Kembali ke Beranda
-        </Link>
+          ← Kembali
+        </BackLink>
 
         <div className="mb-8 mt-6">
           <h1 className="text-3xl font-bold">Keranjang Belanja</h1>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BackLink from "@/components/BackLink";
 
 export const metadata = {
   title: "Tentang | Jruek",
@@ -25,14 +26,13 @@ const NILAI = [
 
 export default function TentangPage() {
   return (
-    <main className="min-h-screen bg-[#FFF9F3] px-5 py-12 text-[#632713]">
+    <main className="min-h-screen bg-[#F7F4F0] px-5 py-12 text-[#632713]">
+      <div className="pembatas-anyaman -mx-5 -mt-12 mb-10" aria-hidden="true" />
+
       <div className="mx-auto max-w-4xl">
-        <Link
-          href="/"
-          className="text-sm font-semibold text-[#EC6426] hover:underline"
-        >
-          ← Kembali ke Beranda
-        </Link>
+        <BackLink fallback="/" className="text-sm font-semibold text-[#EC6426] hover:underline">
+          ← Kembali
+        </BackLink>
 
         {/* Pembuka */}
         <section className="mt-8">
@@ -73,7 +73,7 @@ export default function TentangPage() {
 
         
         {/* Ajakan */}
-        <section className="mt-14 rounded-3xl bg-[#EC6426] px-6 py-10 text-center text-white">
+        <section className="motif-anyaman-terang mt-14 rounded-3xl bg-[#EC6426] px-6 py-10 text-center text-white">
           <h2 className="font-heading text-2xl font-bold">Siap mencicipi?</h2>
           <p className="mt-2 text-sm text-white/90">
             Jelajahi produk fermentasi dari berbagai daerah.
@@ -81,7 +81,7 @@ export default function TentangPage() {
 
           <Link
             href="/explore"
-            className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-[#EC6426] transition hover:bg-[#FFF9F3]"
+            className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-[#EC6426] transition hover:bg-[#F7F4F0]"
           >
             Jelajahi Produk
           </Link>

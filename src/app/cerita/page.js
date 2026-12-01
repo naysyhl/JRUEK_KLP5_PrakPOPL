@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "next/link";import BackLink from "@/components/BackLink";
 
 export const metadata = {
   title: "Cerita | Jruek",
@@ -36,14 +36,13 @@ const CERITA = [
 
 export default function CeritaPage() {
   return (
-    <main className="min-h-screen bg-[#FFF9F3] px-5 py-12 text-[#632713]">
+    <main className="min-h-screen bg-[#F7F4F0] px-5 py-12 text-[#632713]">
+      <div className="pembatas-anyaman -mx-5 -mt-12 mb-10" aria-hidden="true" />
+
       <div className="mx-auto max-w-5xl">
-        <Link
-          href="/"
-          className="text-sm font-semibold text-[#EC6426] hover:underline"
-        >
-          ← Kembali ke Beranda
-        </Link>
+        <BackLink fallback="/" className="text-sm font-semibold text-[#EC6426] hover:underline">
+          ← Kembali
+        </BackLink>
 
         {/* Pembuka */}
         <section className="mt-8 max-w-3xl">
@@ -125,7 +124,7 @@ export default function CeritaPage() {
         </section>
 
         {/* Ajakan */}
-        <section className="mt-14 rounded-3xl bg-[#EC6426] px-6 py-10 text-center text-white">
+        <section className="motif-anyaman-terang mt-14 rounded-3xl bg-[#EC6426] px-6 py-10 text-center text-white">
           <h2 className="font-heading text-2xl font-bold">Kenali lebih banyak daerah</h2>
           <p className="mt-2 text-sm text-white/90">
             Temukan produk fermentasi sesuai daerah asalnya.
@@ -134,7 +133,7 @@ export default function CeritaPage() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/region"
-              className="rounded-xl bg-white px-6 py-3 font-semibold text-[#EC6426] transition hover:bg-[#FFF9F3]"
+              className="rounded-xl bg-white px-6 py-3 font-semibold text-[#EC6426] transition hover:bg-[#F7F4F0]"
             >
               Lihat Region
             </Link>

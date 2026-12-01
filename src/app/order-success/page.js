@@ -81,7 +81,7 @@ export default function OrderSuccessPage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#FFF9F3] text-[#632713]">
+      <main className="flex min-h-screen items-center justify-center bg-[#F7F4F0] text-[#632713]">
         Memuat detail pesanan...
       </main>
     );
@@ -89,7 +89,7 @@ export default function OrderSuccessPage() {
 
   if (error || !order) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-[#FFF9F3] px-4 text-center text-[#632713]">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#F7F4F0] px-4 text-center text-[#632713]">
         <h1 className="text-2xl font-bold">
           Pesanan tidak ditemukan
         </h1>
@@ -107,7 +107,7 @@ export default function OrderSuccessPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FFF9F3] px-4 py-12 text-[#632713]">
+    <main className="min-h-screen bg-[#F7F4F0] px-4 py-12 text-[#632713]">
       <div className="mx-auto max-w-2xl rounded-3xl bg-white p-6 text-center shadow-sm sm:p-10">
         <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-4xl text-green-700">
           ✓
@@ -122,7 +122,7 @@ export default function OrderSuccessPage() {
           tersimpan dan sedang menunggu konfirmasi penjual.
         </p>
 
-        <div className="mt-8 rounded-2xl bg-[#FFF9F3] p-5 text-left">
+        <div className="mt-8 rounded-2xl bg-[#F7F4F0] p-5 text-left">
           <div className="flex justify-between gap-3">
             <span className="text-sm text-[#8A6859]">
               Kode Pesanan
@@ -213,7 +213,7 @@ export default function OrderSuccessPage() {
 
           <Link
             href="/explore"
-            className="rounded-xl border border-[#E8D7CC] px-5 py-3 font-bold text-[#632713] transition hover:bg-[#FFF9F3]"
+            className="rounded-xl border border-[#E8D7CC] px-5 py-3 font-bold text-[#632713] transition hover:bg-[#F7F4F0]"
           >
             Belanja Lagi
           </Link>

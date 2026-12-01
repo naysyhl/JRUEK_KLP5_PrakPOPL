@@ -2,6 +2,8 @@
 "use client";
 
 import Link from "next/link";
+import HomeLink from "@/components/HomeLink";
+import BackLink from "@/components/BackLink";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -43,7 +45,7 @@ export default function ProductDetailPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-jruek-cream px-6 py-20 text-center text-jruek-brown">
+      	<main className="min-h-screen bg-[#F7F4F0] px-6 py-20 text-center text-jruek-brown">
         Memuat detail produk...
       </main>
     );
@@ -51,7 +53,7 @@ export default function ProductDetailPage() {
 
   if (error) {
     return (
-      <main className="min-h-screen bg-jruek-cream px-6 py-20 text-center">
+      	<main className="min-h-screen bg-[#F7F4F0] px-6 py-20 text-center">
         <p className="text-red-600">{error}</p>
         <Link href="/explore" className="mt-6 inline-block text-jruek-orange">
           Kembali ke Explore
@@ -62,7 +64,7 @@ export default function ProductDetailPage() {
 
   if (!product) {
     return (
-      <main className="min-h-screen bg-jruek-cream px-6 py-20">
+      	<main className="min-h-screen bg-[#F7F4F0] px-6 py-20">
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="font-heading text-4xl font-bold text-jruek-brown">
             Produk tidak ditemukan
@@ -139,12 +141,12 @@ function ProductDetail({ product }) {
   }
 
   return (
-    <main className="min-h-screen bg-jruek-cream">
+    	<main className="min-h-screen bg-[#F7F4F0]">
       <div className="mx-auto max-w-6xl px-6 pt-8">
         <div className="flex flex-wrap items-center gap-2 text-sm text-jruek-brown/60">
-          <Link href="/" className="hover:text-jruek-orange">
+          <HomeLink className="hover:text-jruek-orange">
             Home
-          </Link>
+          </HomeLink>
 
           <span>/</span>
 
@@ -317,12 +319,12 @@ function ProductDetail({ product }) {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-16">
-        <Link
-          href="/explore"
+        <BackLink
+          fallback="/explore"
           className="inline-flex rounded-full border border-jruek-brown/20 px-6 py-3 font-semibold text-jruek-brown transition hover:bg-white"
         >
-          ← Kembali ke Explore
-        </Link>
+          ← Kembali
+        </BackLink>
       </section>
     </main>
   );

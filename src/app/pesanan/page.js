@@ -52,7 +52,7 @@ export default function PesananPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#FFF9F3] px-4 py-10 text-[#632713]">
+    <main className="min-h-screen bg-[#F7F4F0] px-4 py-10 text-[#632713]">
       <div className="mx-auto max-w-5xl">
         <Link
           href="/dashboard/pembeli"
@@ -173,7 +173,7 @@ export default function PesananPage() {
 
                   <Link
                     href={`/order-success?kode=${encodeURIComponent(order.kode)}`}
-                    className="rounded-xl border border-[#E8D7CC] px-4 py-2.5 text-sm font-semibold transition hover:bg-[#FFF9F3]"
+                    className="rounded-xl border border-[#E8D7CC] px-4 py-2.5 text-sm font-semibold transition hover:bg-[#F7F4F0]"
                   >
                     Detail Pesanan
                   </Link>

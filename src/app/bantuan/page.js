@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BackLink from "@/components/BackLink";
 
 export const metadata = {
   title: "Bantuan | Jruek",
@@ -68,14 +69,13 @@ const FAQ = [
 
 export default function BantuanPage() {
   return (
-    <main className="min-h-screen bg-[#FFF9F3] px-5 py-12 text-[#632713]">
+    <main className="min-h-screen bg-[#F7F4F0] px-5 py-12 text-[#632713]">
+      <div className="pembatas-anyaman -mx-5 -mt-12 mb-10" aria-hidden="true" />
+
       <div className="mx-auto max-w-3xl">
-        <Link
-          href="/"
-          className="text-sm font-semibold text-[#EC6426] hover:underline"
-        >
-          ← Kembali ke Beranda
-        </Link>
+        <BackLink fallback="/" className="text-sm font-semibold text-[#EC6426] hover:underline">
+          ← Kembali
+        </BackLink>
 
         <section className="mt-8">
           <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#EC6426]">
@@ -151,7 +151,7 @@ export default function BantuanPage() {
 
           <Link
             href="/explore"
-            className="rounded-xl border border-[#E8D7CC] bg-white px-5 py-3 text-center font-semibold transition hover:bg-[#FFF9F3]"
+            className="rounded-xl border border-[#E8D7CC] bg-white px-5 py-3 text-center font-semibold transition hover:bg-[#F7F4F0]"
           >
             Jelajahi Produk
           </Link>
