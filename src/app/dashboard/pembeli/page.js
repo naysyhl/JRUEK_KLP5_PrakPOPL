@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import SearchProduct from "@/components/SearchProduct";
 import { tentukanRegion } from "@/lib/region";
+import useFavorites from "@/hooks/useFavorites";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -73,7 +74,7 @@ const formatTanggal = (tanggal) => {
 export default function DashboardPembeli() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("Semua Produk");
-  const [favorites, setFavorites] = useState([]);
+  const { favoriteIds: favorites, toggleFavorite } = useFavorites();
 
   const [products, setProducts] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(true);
@@ -261,18 +262,6 @@ export default function DashboardPembeli() {
     (order) =>
       !["SELESAI", "DIBATALKAN"].includes(order.status)
   );
-
-  /* ========================================================
-     FAVORITE
-  ======================================================== */
-
-  const toggleFavorite = (id) => {
-    setFavorites((current) =>
-      current.includes(id)
-        ? current.filter((item) => item !== id)
-        : [...current, id]
-    );
-  };
 
   /* ========================================================
      RESET FILTER

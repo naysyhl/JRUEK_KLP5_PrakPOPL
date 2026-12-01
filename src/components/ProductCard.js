@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
 
-export default function ProductCard({ produk, index = 0 }) {
-  const [suka, setSuka] = useState(false);
+export default function ProductCard({
+  produk,
+  index = 0,
+  suka = false,
+  onSuka,
+}) {
   const kanan = index % 2 === 1;
 
   const harga = new Intl.NumberFormat("id-ID", {
@@ -37,7 +40,7 @@ export default function ProductCard({ produk, index = 0 }) {
         )}
 
         <button
-          onClick={() => setSuka(!suka)}
+          onClick={onSuka}
           aria-label="Simpan ke favorit"
           className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-jruek-paper/90 backdrop-blur transition hover:scale-110"
         >

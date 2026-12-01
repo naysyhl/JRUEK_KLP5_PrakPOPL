@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import ProductCard from "@/components/ProductCard";
+import useFavorites from "@/hooks/useFavorites";
 
 const PULAU = ["Sumatra", "Jawa", "Kalimantan", "Sulawesi", "Papua"];
 
@@ -44,6 +45,7 @@ function Chip({ aktif, onClick, children }) {
 }
 
 export default function ExploreCatalog() {
+  const { favoriteIds, toggleFavorite } = useFavorites();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -218,6 +220,8 @@ export default function ExploreCatalog() {
             key={produk.id}
             produk={produk}
             index={i}
+            suka={favoriteIds.includes(produk.id)}
+            onSuka={() => toggleFavorite(produk.id)}
           />
         ))}
       </section>

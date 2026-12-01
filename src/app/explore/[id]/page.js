@@ -6,6 +6,7 @@ import HomeLink from "@/components/HomeLink";
 import BackLink from "@/components/BackLink";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import useFavorites from "@/hooks/useFavorites";
 
 export default function ProductDetailPage() {
   const { id } = useParams();
@@ -90,7 +91,8 @@ export default function ProductDetailPage() {
 
 function ProductDetail({ product }) {
   const [jumlah, setJumlah] = useState(1);
-  const [isFavorite, setIsFavorite] = useState(false);
+  const { favoriteIds, toggleFavorite } = useFavorites();
+  const isFavorite = favoriteIds.includes(Number(product.id));
   const [addedToCart, setAddedToCart] = useState(false);
   const [addingToCart, setAddingToCart] = useState(false);
   const [cartError, setCartError] = useState("");
@@ -199,7 +201,7 @@ function ProductDetail({ product }) {
 
             <button
               type="button"
-              onClick={() => setIsFavorite((prev) => !prev)}
+              onClick={() => toggleFavorite(product.id)}
               className="mt-6 flex w-fit items-center gap-2 text-sm font-semibold text-jruek-brown"
             >
               <span className="text-2xl">
