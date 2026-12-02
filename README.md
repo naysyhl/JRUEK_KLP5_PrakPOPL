@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# JRUEK
 
-## Getting Started
+Platform digital makanan fermentasi daerah. JRUEK memudahkan pengguna menemukan, mengenal, dan membeli berbagai makanan fermentasi dari berbagai daerah di Indonesia melalui satu aplikasi web.
 
-First, run the development server:
+Demo: https://prak-popl.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Latar Belakang
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Indonesia punya banyak makanan fermentasi yang menjadi bagian dari kekayaan kuliner daerah. Namun informasi dan akses untuk menemukan serta membeli produknya belum terpusat di satu platform digital.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Fitur
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Pembeli**
+- Landing page, daftar, dan login
+- Jelajah produk, pencarian, filter, dan kategori
+- Detail produk dan cerita makanan
+- Jelajah berdasarkan daerah
+- Keranjang belanja dan checkout
+- Halaman Pesanan Saya
+- Jruek AI, asisten rekomendasi makanan fermentasi
 
-## Learn More
+**Penjual**
+- Dashboard penjual
+- Tambah, edit, dan hapus produk
+- Upload foto produk
+- Profil penjual
+- Kelola pesanan masuk dan ubah statusnya
 
-To learn more about Next.js, take a look at the following resources:
+**Sistem**
+- Autentikasi dengan session dan proteksi halaman per peran (pembeli dan penjual)
+- Custom logger di API login dan produk
+- CI dengan GitHub Actions (build dan lint)
+- Deployment otomatis ke Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Teknologi
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Bagian | Teknologi |
+|---|---|
+| Framework | Next.js |
+| Database | PostgreSQL (di-host di Neon) |
+| ORM | Prisma |
+| Deployment | Vercel |
+| CI/CD | GitHub Actions |
+| Manajemen proyek | Jira (sprint dan user story) |
 
-## Deploy on Vercel
+## Arsitektur Singkat
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Aplikasi web (Vercel) → Prisma → PostgreSQL di Neon
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Backend berupa REST API dengan 15 endpoint
+- Database memiliki 6 tabel dan 5 migrasi
+
+## Cara Menjalankan di Lokal
+
+1. Clone repository
+   ```bash
+   git clone https://github.com/naysyhl/JRUEK_KLP5_PrakPOPL.git
+   cd JRUEK_KLP5_PrakPOPL
+   ```
+2. Install dependency
+   ```bash
+   npm install
+   ```
+3. Buat file `.env` dan isi koneksi database
+   ```env
+   DATABASE_URL="isi_connection_string_neon"
+   ```
+4. Jalankan migrasi database
+   ```bash
+   npx prisma migrate deploy
+   ```
+5. Jalankan aplikasi
+   ```bash
+   npm run dev
+   ```
+6. Buka http://localhost:3000
+
+## Logging
+
+Aplikasi memakai custom logger yang menulis log berformat JSON (waktu, level, pesan, dan data tambahan) ke console. Level yang tersedia: debug, info, warn, dan error. Data sensitif seperti password dan token otomatis disembunyikan. Log dapat dilihat di terminal saat development dan di Runtime Logs Vercel saat produksi.
+
+## Pembagian Tugas Sprint 2 (UAS)
+
+**Nayla Nabila Syahel**
+- Setup Neon dan Prisma, tabel User dan Produk
+- Backend daftar, login, session, dan proteksi halaman per peran
+- Dashboard penjual (kelola produk) dan kelola pesanan masuk
+- Custom logger
+- Deployment ke Vercel
+
+**Rahmatul Uliya**
+- Perbaikan error lint dan penggantian data produk lokal dengan data dari API
+- Keranjang, checkout, order success, dan halaman Pesanan Saya
+- Halaman cerita, region, profil, bantuan, dan tentang
+- Perbaikan layout dan gambar
+- GitHub Actions
+- Jruek AI
+
+## Tim
+
+Kelompok 3
+
+| Nama | NIM |
+|---|---|
+| Rahmatul Uliya | 2408107010012 |
+| Nayla Nabila Syahel | 2408107010005 |
+
+Universitas Syiah Kuala, Praktikum POPL
